@@ -161,7 +161,7 @@ public class AccountSetUp : MonoBehaviour
         Debug.Log("calendar ja");
     }
 
-    public void determineZodiac() // base of https://time.now/tool/gregorian-lunar-calendar-converter/; offset (which is 35) is an approx and will have edge cases (also the offseting is way easier in js omg)
+    public void DetermineZodiac() // base of https://time.now/tool/gregorian-lunar-calendar-converter/; offset (which is 35) is an approx and will have edge cases (also the offseting is way easier in js omg)
     {
         string[] zodiacs = {"Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"};
         
