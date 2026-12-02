@@ -15,6 +15,7 @@ public class DatabaseReadWrite : MonoBehaviour
     public void Create()
     {
         UnityEngine.Debug.Log("hi");
+
     }
     
 
