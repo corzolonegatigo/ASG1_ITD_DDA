@@ -11,11 +11,11 @@ public class User
     public string zodiac;
     public UnityEngine.Object[] customRings;
 
-    public User(string usernameIn, string emailIn, string birthdayStr, string zodiacIn)
+    public User(string usernameIn, string emailIn, DateTime dobDate, string zodiacIn)
     {
         username = usernameIn;
         email = emailIn;
-        birthday = DateTime.Parse(birthdayStr);
+        birthday = dobDate;
         zodiac = zodiacIn;
 
     }

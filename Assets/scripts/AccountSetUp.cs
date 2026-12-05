@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -16,7 +17,9 @@ public class AccountSetUp : MonoBehaviour
     // init refs
     public TMP_InputField emailField;
     public TMP_InputField passwordField;
-    public TMP_Text error_msg; // in theory if this is outside of all the panels it SHOULD work globally.
+    public TMP_Text error_msg_em_pw; 
+    public TMP_Text error_msg_username;
+    public TMP_Text error_msg_dob;
     
     [SerializeField]
     private TMP_InputField usernameField;
@@ -25,17 +28,9 @@ public class AccountSetUp : MonoBehaviour
     [SerializeField]
     private TMP_InputField dobDayField;
     [SerializeField]
-    private TMP_InputField dobMonthField;
+    private TMP_Dropdown dobMonthField;
     [SerializeField]
     private TMP_InputField dobYearField;
-
-    // panels
-    [SerializeField]
-    private GameObject usernameSetupPanel;
-    [SerializeField]
-    private GameObject dobSetupPanel;
-    [SerializeField]
-    private GameObject signupPanel;
 
     public User user;
     public FirebaseUser mUser;
@@ -46,27 +41,23 @@ public class AccountSetUp : MonoBehaviour
     private Regex validatePasswordInputStrength;
 
     // key vars for writing / reading from db. kept priv for now (because all this info should be easily extratible anyways). assign here to 
-    private string username;
+    private string UID;
     private string password;
-    private string email;
-    private DateTime dateOfBirth;
-    private string zodiac;
-
 
 
     private bool ValidateSignIn(string email, string password)
     {
         if (password.Length < 8)
         {
-            error_msg.text = "Please set a password with 8 or more characters";
+            error_msg_em_pw.text = "Please set a password with 8 or more characters";
             return false;
         } else if (email.Length < 6 || !email.Contains("@") || !email.Contains(".")) // if too short or missing key characters
         {
-            error_msg.text = "Please set a valid email";
+            error_msg_em_pw.text = "Please set a valid email";
             return false;
         } else if (!validatePasswordInputStrength.IsMatch(password)) // runs the regex on my poor little string
         {
-            error_msg.text = "Please use a stronger password, include lowercase, uppercase, and numbers";
+            error_msg_em_pw.text = "Please use a stronger password, include lowercase, uppercase, and numbers";
             return false;
         }
 
@@ -79,22 +70,22 @@ public class AccountSetUp : MonoBehaviour
          switch (errorCode)
         {
             case AuthError.MissingEmail:
-                error_msg.text = "Please enter a valid email";
+                error_msg_em_pw.text = "Please enter a valid email";
                 break;
             case AuthError.MissingPassword:
-                error_msg.text = "Please enter a valid password";
+                error_msg_em_pw.text = "Please enter a valid password";
                 break;
             case AuthError.WrongPassword:
-                error_msg.text = "Password is incorrect";
+                error_msg_em_pw.text = "Password is incorrect";
                 break;
             case AuthError.InvalidEmail:
-                error_msg.text = "Please enter a valid email";
+                error_msg_em_pw.text = "Please enter a valid email";
                 break;
             case AuthError.EmailAlreadyInUse:
-                error_msg.text = "This email is already in use";
+                error_msg_em_pw.text = "This email is already in use";
                 break;
             default:
-                error_msg.text = "Undefined Error";
+                error_msg_em_pw.text = "Undefined Error";
                 Debug.Log(errorCode);
                 break;
         }
@@ -102,14 +93,14 @@ public class AccountSetUp : MonoBehaviour
 
     public void SignUp()
     {
-        email = emailField.text;
+        UserManager.Instance.email = emailField.text;
         password = passwordField.text;
 
-        if (ValidateSignIn(email, password))
+        if (ValidateSignIn(UserManager.Instance.email, password))
         {
             FirebaseAuth
                 .DefaultInstance
-                .CreateUserWithEmailAndPasswordAsync(email, password)
+                .CreateUserWithEmailAndPasswordAsync(UserManager.Instance.email, password)
                 .ContinueWithOnMainThread(task =>
                  {
                      if (task.IsFaulted)
@@ -126,14 +117,14 @@ public class AccountSetUp : MonoBehaviour
                          AuthResult authResult = task.Result;
 
                         // gets uid
-                        string UID = authResult.User.UserId;
+                        UID = authResult.User.UserId;
 
                         // enable other part of user setup (set username)
-                        usernameSetupPanel.SetActive(true);
-                        signupPanel.SetActive(false);
+                        UserManager.Instance.usernameSetupPanel.SetActive(true);
+                        UserManager.Instance.signupPanel.SetActive(false);
 
                         // reset error msg
-                        error_msg.text = "";
+                        error_msg_em_pw.text = "";
                         
                      }
                  });
@@ -142,23 +133,18 @@ public class AccountSetUp : MonoBehaviour
 
     public void SetUsername()
     {
-        username = usernameField.text;
+        UserManager.Instance.username = usernameField.text;
 
-        if (username.Length < 8 || username.Length > 20)
+        if (UserManager.Instance.username.Length < 8 || UserManager.Instance.username.Length > 20)
         {
-            error_msg.text = "Please create a username between 8 to 20 characters.";
+            error_msg_username.text = "Please create a username between 8 to 20 characters.";
         } else
         {
             // can pass to next section. this part is p simple
 
-            usernameSetupPanel.SetActive(false);
-            dobSetupPanel.SetActive(true);
+            UserManager.Instance.usernameSetupPanel.SetActive(false);
+            UserManager.Instance.dobSetupPanel.SetActive(true);
         }
-    }
-
-    public void SetDOB() // 3 dropdowns for now. might set up as a calendar datepicker, who knows
-    {
-        Debug.Log("calendar ja");
     }
 
     public void DetermineZodiac() // base of https://time.now/tool/gregorian-lunar-calendar-converter/; offset (which is 35) is an approx and will have edge cases (also the offseting is way easier in js omg)
@@ -166,13 +152,52 @@ public class AccountSetUp : MonoBehaviour
         string[] zodiacs = {"Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"};
         
 
-        dateOfBirth = dateOfBirth.Subtract(TimeSpan.FromDays(35));
-        int lunarYear = dateOfBirth.Year;
+        UserManager.Instance.dateOfBirth = UserManager.Instance.dateOfBirth.Subtract(TimeSpan.FromDays(35));
+        int lunarYear = UserManager.Instance.dateOfBirth.Year;
         
-        zodiac = zodiacs[lunarYear % 12]; // i believe in my hear this works
+        UserManager.Instance.zodiac = zodiacs[lunarYear % 12]; // i believe in my heart this works
 
 
     }
+
+    public void SetDOB() // 1 dropdowns + 2 textfield for now. might set up as a calendar datepicker, who knows
+    {
+        Debug.Log("calendar ja");
+
+        string day = dobDayField.text;
+        int monthIdx = dobMonthField.value;
+        string year = dobYearField.text;
+        
+
+        int dayInt = Int32.Parse(day);
+        int yearInt = Int32.Parse(year);
+        if (dayInt < 1 || dayInt > 31)
+        {
+            error_msg_dob.text = "Please enter a valid day (between 1 and 31)";
+        } else if (yearInt < 1900 || yearInt > 2027)
+        {
+            error_msg_dob.text = "Please enter your actual birth year";
+        } else
+        {
+            // dropdowns can only return the index value of the selected option (i think according to docs)
+            // regardless, all you need is the month in numerical > basic math can format it for us
+            // p sure theres a nicer way i can write this using {() ? : } but should work? 
+            string month = (monthIdx + 1).ToString();
+            if (month.Length == 1) { month = "0" + month;}
+
+            UserManager.Instance.dateOfBirth = DateTime.ParseExact(String.Concat(year, month, day), "yyyyMMdd", CultureInfo.InvariantCulture);
+            
+            
+            DetermineZodiac();
+            UserManager.Instance.dobSetupPanel.SetActive(false);
+            user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
+
+
+            UserManager.Instance.homePanel.SetActive(true);
+        }     
+    }
+
+    
 
     void Start()
     {
@@ -184,12 +209,13 @@ public class AccountSetUp : MonoBehaviour
         validatePasswordInputStrength = new Regex(regexPattern);
         
         // set vis of screens
-        signupPanel.SetActive(true);
-        usernameSetupPanel.SetActive(false);
-        dobSetupPanel.SetActive(false);
+        UserManager.Instance.signupPanel.SetActive(true);
+        UserManager.Instance.usernameSetupPanel.SetActive(false);
+        UserManager.Instance.dobSetupPanel.SetActive(false);
         
         // reset error msg (in case but shouldnt need lah)
-        error_msg.text = "";
+        error_msg_em_pw.text = "";
+        error_msg_username.text = "";
 
     }
 }
