@@ -1,5 +1,6 @@
 using System;
 using Firebase.Auth;
+using Firebase.Database;
 using UnityEngine;
 
 public class UserManager : MonoBehaviour
@@ -20,6 +21,9 @@ public class UserManager : MonoBehaviour
     public GameObject signupPanel;
     public GameObject homePanel;
 
+    // db ref
+    public DatabaseReference databaseRef = FirebaseDatabase.DefaultInstance.RootReference;
+
     
     void Awake()
     {
@@ -30,6 +34,7 @@ public class UserManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject); // persists across scenes
+        
         
     }
 

@@ -8,9 +8,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:33565352704:android:182cde9313ca86400b89e5",
+        "mobilesdk_app_id": "1:33565352704:android:510d61c35e6efb380b89e5",
         "android_client_info": {
-          "package_name": "com.urp.com.unity"
+          "package_name": "com.unity.com.urp"
         }
       },
       "oauth_client": [],

@@ -32,10 +32,6 @@ public class AccountSetUp : MonoBehaviour
     [SerializeField]
     private TMP_InputField dobYearField;
 
-    public User user;
-    public FirebaseUser mUser;
-
-
     // usage explained in Start()
     private string regexPattern; 
     private Regex validatePasswordInputStrength;
@@ -190,7 +186,7 @@ public class AccountSetUp : MonoBehaviour
             
             DetermineZodiac();
             UserManager.Instance.dobSetupPanel.SetActive(false);
-            user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
+            UserManager.Instance.user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
 
 
             UserManager.Instance.homePanel.SetActive(true);
