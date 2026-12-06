@@ -92,8 +92,7 @@ public class AccountSetUp : MonoBehaviour
                         UID = authResult.User.UserId;
 
                         // enable other part of user setup (set username)
-                        UserManager.Instance.usernameSetupPanel.SetActive(true);
-                        UserManager.Instance.signupPanel.SetActive(false);
+                        UIManager.Instance.SwitchScreens(2);
 
                         // reset error msg
                         error_msg_em_pw.text = "";
@@ -114,8 +113,7 @@ public class AccountSetUp : MonoBehaviour
         {
             // can pass to next section. this part is p simple
 
-            UserManager.Instance.usernameSetupPanel.SetActive(false);
-            UserManager.Instance.dobSetupPanel.SetActive(true);
+            UIManager.Instance.SwitchScreens(3);
         }
     }
 
@@ -134,7 +132,6 @@ public class AccountSetUp : MonoBehaviour
 
     public void SetDOB() // 1 dropdowns + 2 textfield for now. might set up as a calendar datepicker, who knows
     {
-        Debug.Log("calendar ja");
 
         string day = dobDayField.text;
         int monthIdx = dobMonthField.value;
@@ -161,11 +158,10 @@ public class AccountSetUp : MonoBehaviour
             
             
             DetermineZodiac();
-            UserManager.Instance.dobSetupPanel.SetActive(false);
             UserManager.Instance.user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
 
-            DatabaseReadWrite.Instance.Create(UID);
-            UserManager.Instance.homePanel.SetActive(true);
+            DatabaseReadWrite.Instance.Write(UID);
+            UIManager.Instance.SwitchScreens(4);
         }     
     }
 
@@ -179,11 +175,6 @@ public class AccountSetUp : MonoBehaviour
         // essentially, check for presence of lowercase, uppercase, and numerics together in one string (hopefully i dont need to validate for injections or something idk how firebase deals with this) 
         regexPattern = @"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).+$";
         validatePasswordInputStrength = new Regex(regexPattern);
-        
-        // set vis of screens
-        UserManager.Instance.signupPanel.SetActive(true);
-        UserManager.Instance.usernameSetupPanel.SetActive(false);
-        UserManager.Instance.dobSetupPanel.SetActive(false);
         
         // reset error msg (in case but shouldnt need lah)
         error_msg_em_pw.text = "";

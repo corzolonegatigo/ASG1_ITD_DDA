@@ -15,6 +15,7 @@ public class UserManager : MonoBehaviour
     public string email;
     public DateTime dateOfBirth;
     public string zodiac;
+    public UnityEngine.Object[] customRings;
 
     // screens 
     public GameObject usernameSetupPanel;
@@ -51,6 +52,28 @@ public class UserManager : MonoBehaviour
                 break;
         }
     }
+
+    // from docs https://firebase.google.com/docs/auth/unity/manage-users
+    void AuthStateChanged(object sender, System.EventArgs eventArgs)
+    {
+        if (FirebaseAuth.DefaultInstance.CurrentUser != mUser)
+        {
+            bool signedIn = mUser != FirebaseAuth.DefaultInstance.CurrentUser && FirebaseAuth.DefaultInstance.CurrentUser != null;
+            if (!signedIn && mUser == null)
+            {
+                // signed out
+                UIManager.Instance.SwitchScreens(0);
+            } else
+            {
+                // signed in
+                UIManager.Instance.SwitchScreens(4);
+            }
+            mUser = FirebaseAuth.DefaultInstance.CurrentUser;
+            
+        }
+    }
+
+    
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -61,16 +84,10 @@ public class UserManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject); // persists across scenes
     }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        FirebaseAuth.DefaultInstance.StateChanged += AuthStateChanged;
+        AuthStateChanged(this, null);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

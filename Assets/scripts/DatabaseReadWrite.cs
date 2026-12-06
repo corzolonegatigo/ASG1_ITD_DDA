@@ -22,7 +22,9 @@ public class DatabaseReadWrite : MonoBehaviour
 
     public static DatabaseReadWrite Instance;
 
-    public void Create(string UID) // take 1 inputs, user id, to use as key
+    // take 1 inputs, user id, to use as key
+    // used for both update and create, since points where you update db are fixed depending on user action
+    public void Write(string UID) 
     {
         UnityEngine.Debug.Log("hi");
         
@@ -65,14 +67,44 @@ public class DatabaseReadWrite : MonoBehaviour
                     UserManager.Instance.zodiac = userLow.zodiac;
                     UserManager.Instance.dateOfBirth = userLow.birthday;
 
-
-
                 }
             });
 
     }
-    
+    public void Delete(string key)
+    {
+        // will find a use
+        UserManager.Instance.databaseRef.Child(key).RemoveValueAsync();
 
+    }
+
+    public void GetZodiacRec()
+    {
+        UserManager.Instance.databaseRef
+            .Child("zodiac_suggestion")
+            .Child(UserManager.Instance.zodiac)
+            .GetValueAsync()
+            .ContinueWithOnMainThread( task =>
+            {
+                if (task.IsFaulted)
+                {
+                    UnityEngine.Debug.Log("get user rec fail");
+
+                } else if (task.IsCanceled)
+                {
+                    UnityEngine.Debug.Log("get user rec cancel");
+  
+                }  // no other error cases
+                {
+                    string zodiacRecRaw = task.Result.GetRawJsonValue();
+                    string zodiacRec = JsonUtility.FromJson<string>(zodiacRecRaw); // no idea if the pulled data is already formatted properly
+
+                    // some function i havent fully decided yet - should show certain image and text depending on data pulled
+
+
+                }
+            });
+    }
 
     void Awake()
     {

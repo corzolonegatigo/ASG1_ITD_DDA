@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 
 // both login and pw reset function
-public class LogInHandler : MonoBehaviour
+public class LogInOutHandler : MonoBehaviour
 {
 
     public TMP_InputField emailField;
@@ -68,8 +68,7 @@ public class LogInHandler : MonoBehaviour
                         // so if no user dat exists, we can just tell them to make a new account.
                         if (!(UserManager.Instance.zodiac == ""))
                         {
-                            UserManager.Instance.loginPanel.SetActive(false);
-                            UserManager.Instance.homePanel.SetActive(true);
+                            UIManager.Instance.SwitchScreens(4);
                         } else
                         {
                             error_msg.text = "Account does not exist. Please try another account or make a new one";
@@ -113,6 +112,11 @@ public class LogInHandler : MonoBehaviour
                 }
                 
             });
+    }
+    public void LogOut()
+    {
+        FirebaseAuth.DefaultInstance.SignOut();
+        UIManager.Instance.SwitchScreens(0);
     }
     void Start()
     {
