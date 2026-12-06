@@ -13,8 +13,26 @@ using UnityEngine.Rendering;
 /* 
     { 
         users: {},
-        zodiac_suggestions: {},
-        stone_prices: {},
+        zodiac_suggestions: 
+            {
+                zodiac: 
+                {
+                    name: 
+                    price: 
+                    desc:
+                    img_path:
+                }
+            },
+        stones: 
+        {
+            0:  
+            {
+                name: 
+                price: 
+                desc:
+                file_link: // lowkey impossible lmao
+            }
+        },
     }
 */
 public class DatabaseReadWrite : MonoBehaviour
@@ -67,6 +85,8 @@ public class DatabaseReadWrite : MonoBehaviour
                     UserManager.Instance.zodiac = userLow.zodiac;
                     UserManager.Instance.dateOfBirth = userLow.birthday;
 
+                    UserManager.Instance.user = userLow;
+
                 }
             });
 
@@ -97,10 +117,10 @@ public class DatabaseReadWrite : MonoBehaviour
                 }  // no other error cases
                 {
                     string zodiacRecRaw = task.Result.GetRawJsonValue();
-                    string zodiacRec = JsonUtility.FromJson<string>(zodiacRecRaw); // no idea if the pulled data is already formatted properly
+                    UnityEngine.Object zodiacRec = JsonUtility.FromJson<UnityEngine.Object>(zodiacRecRaw); // no idea if the pulled data is already formatted properly
 
                     // some function i havent fully decided yet - should show certain image and text depending on data pulled
-
+                    
 
                 }
             });
