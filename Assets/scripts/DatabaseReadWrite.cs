@@ -20,6 +20,8 @@ using UnityEngine.Rendering;
 public class DatabaseReadWrite : MonoBehaviour
 {
 
+    public static DatabaseReadWrite Instance;
+
     public void Create(string UID) // take 1 inputs, user id, to use as key
     {
         UnityEngine.Debug.Log("hi");
@@ -46,9 +48,11 @@ public class DatabaseReadWrite : MonoBehaviour
                 if (task.IsFaulted)
                 {
                     UnityEngine.Debug.Log("get user dat fail");
+
                 } else if (task.IsCanceled)
                 {
                     UnityEngine.Debug.Log("get user dat cancel");
+  
                 }  // no other error cases
                 {
                     string userDatRaw = task.Result.GetRawJsonValue();
@@ -61,14 +65,23 @@ public class DatabaseReadWrite : MonoBehaviour
                     UserManager.Instance.zodiac = userLow.zodiac;
                     UserManager.Instance.dateOfBirth = userLow.birthday;
 
+
+
                 }
             });
+
     }
     
 
 
-    void Start()
+    void Awake()
     {
-        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject); // persists across scenes
     }
 }

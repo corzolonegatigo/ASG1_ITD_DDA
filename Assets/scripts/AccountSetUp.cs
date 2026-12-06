@@ -61,31 +61,7 @@ public class AccountSetUp : MonoBehaviour
         return true;
     }
 
-    private void setErrorMessage (AuthError errorCode) // firebase errors or stuff not caught by ValidateSignIn (which are still firebase errors mind)
-    {
-         switch (errorCode)
-        {
-            case AuthError.MissingEmail:
-                error_msg_em_pw.text = "Please enter a valid email";
-                break;
-            case AuthError.MissingPassword:
-                error_msg_em_pw.text = "Please enter a valid password";
-                break;
-            case AuthError.WrongPassword:
-                error_msg_em_pw.text = "Password is incorrect";
-                break;
-            case AuthError.InvalidEmail:
-                error_msg_em_pw.text = "Please enter a valid email";
-                break;
-            case AuthError.EmailAlreadyInUse:
-                error_msg_em_pw.text = "This email is already in use";
-                break;
-            default:
-                error_msg_em_pw.text = "Undefined Error";
-                Debug.Log(errorCode);
-                break;
-        }
-    }
+    
 
     public void SignUp()
     {
@@ -104,7 +80,7 @@ public class AccountSetUp : MonoBehaviour
                         // get fb error code, feed into func to set correct error text
                         FirebaseException firebaseException = task.Exception.GetBaseException() as FirebaseException;
                         AuthError errorCode = (AuthError)firebaseException.ErrorCode;
-                        setErrorMessage(errorCode);
+                        UserManager.Instance.setErrorMessage(errorCode, error_msg_em_pw);
                      } else if (task.IsCanceled) // explode
                      {
                          Debug.Log("uhm");
@@ -188,7 +164,7 @@ public class AccountSetUp : MonoBehaviour
             UserManager.Instance.dobSetupPanel.SetActive(false);
             UserManager.Instance.user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
 
-
+            DatabaseReadWrite.Instance.Create(UID);
             UserManager.Instance.homePanel.SetActive(true);
         }     
     }
