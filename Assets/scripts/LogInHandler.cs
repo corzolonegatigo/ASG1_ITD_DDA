@@ -10,7 +10,12 @@ public class LogInHandler : MonoBehaviour
 
     public TMP_InputField emailField;
     public TMP_InputField passwordField;
-    public TMP_Text error_msg;
+
+    [SerializeField]
+    private TMP_Text error_msg;
+
+    [SerializeField]
+    private GameObject pw_reset_text;
 
     private bool ValidateSignIn(string email, string password)
     {
@@ -79,8 +84,39 @@ public class LogInHandler : MonoBehaviour
         }
     }
 
+    public void ResetPassword()
+    {
+        string email = emailField.text;
+
+        if (email.Length < 6 || !email.Contains("@") || !email.Contains("."))
+        {
+            error_msg.text = "Please enter a valid email address";
+        }
+
+        FirebaseAuth
+            .DefaultInstance
+            .SendPasswordResetEmailAsync(email)
+            .ContinueWithOnMainThread(task =>
+            {
+                if (task.IsFaulted)
+                {
+                    FirebaseException firebaseException = task.Exception.GetBaseException() as FirebaseException;
+                    AuthError errorCode = (AuthError)firebaseException.ErrorCode;
+                    UserManager.Instance.setErrorMessage(errorCode, error_msg);
+                } else if (task.IsCanceled)
+                {
+                    Debug.Log("reset failed");;
+                    error_msg.text = "password resets are temporarily disabled.";
+                } else
+                {
+                    pw_reset_text.SetActive(true);
+                }
+                
+            });
+    }
     void Start()
     {
         error_msg.text = "";
+        pw_reset_text.SetActive(false);
     }
 }
