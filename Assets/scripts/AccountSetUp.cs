@@ -119,13 +119,13 @@ public class AccountSetUp : MonoBehaviour
 
     public void DetermineZodiac() // base of https://time.now/tool/gregorian-lunar-calendar-converter/; offset (which is 35) is an approx and will have edge cases (also the offseting is way easier in js omg)
     {
-        string[] zodiacs = {"Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"};
+        
         
 
         UserManager.Instance.dateOfBirth = UserManager.Instance.dateOfBirth.Subtract(TimeSpan.FromDays(35));
         int lunarYear = UserManager.Instance.dateOfBirth.Year;
         
-        UserManager.Instance.zodiac = zodiacs[lunarYear % 12]; // i believe in my heart this works
+        UserManager.Instance.zodiac = DatabaseReadWrite.Instance.zodiacs[lunarYear % 12]; // i believe in my heart this works
 
 
     }
@@ -160,7 +160,7 @@ public class AccountSetUp : MonoBehaviour
             DetermineZodiac();
             UserManager.Instance.user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
 
-            DatabaseReadWrite.Instance.Write(UID);
+            DatabaseReadWrite.Instance.WriteUser(UID);
             UIManager.Instance.SwitchScreens(4);
         }     
     }

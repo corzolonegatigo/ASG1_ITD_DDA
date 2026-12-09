@@ -11,7 +11,18 @@ public class UserManager : MonoBehaviour
     // user info (- uid cause udn to store that i think (subj to change))
     public User user;
     public FirebaseUser mUser;
-    public string username;
+
+    public string username
+    {
+        get => username;
+        set
+        {
+            if (username == value) return;
+            username = value;
+            Set_Greeting();
+
+        }
+    }
     public string email;
     public DateTime dateOfBirth;
     public string zodiac;
@@ -23,6 +34,10 @@ public class UserManager : MonoBehaviour
     public GameObject signupPanel;
     public GameObject homePanel;
     public GameObject loginPanel;
+
+    // home page greeting text
+    [SerializeField]
+    private TMP_Text NameText;
 
     // db ref
     public DatabaseReference databaseRef = FirebaseDatabase.DefaultInstance.RootReference;
@@ -51,6 +66,10 @@ public class UserManager : MonoBehaviour
                 Debug.Log(errorCode);
                 break;
         }
+    }
+    public void Set_Greeting()
+    {
+        NameText.text = username;
     }
 
     // from docs https://firebase.google.com/docs/auth/unity/manage-users

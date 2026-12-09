@@ -11,11 +11,18 @@ public class UIManager : MonoBehaviour
     public GameObject usernameSetupPanel;
     public GameObject dobSetupPanel;
     public GameObject homePanel;
-    
+    public GameObject zodiacRecPanel;
 
     private GameObject[] screens;
-    public void SwitchScreens(int idx)
+    public void SwitchScreens(int idx) // not the most intuitive, but -1 (oor) to turn of all
     {
+        if (idx == -1) // turn off all 2d screens
+        {
+            foreach (GameObject screen in screens) 
+            {
+                screen.SetActive(false);
+            }
+        }
         for (int i = 0; i < screens.Length; i++)
         {
             if (i == idx)
@@ -39,7 +46,7 @@ public class UIManager : MonoBehaviour
         DontDestroyOnLoad(gameObject); // persists across scenes
 
         // set up screens arr
-        screens = new GameObject[] {signupPanel, loginPanel, usernameSetupPanel, dobSetupPanel, homePanel };
+        screens = new GameObject[] {signupPanel, loginPanel, usernameSetupPanel, dobSetupPanel, homePanel, zodiacRecPanel };
         SwitchScreens(0);
     }
     
