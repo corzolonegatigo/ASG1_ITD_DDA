@@ -20,6 +20,7 @@ public class ArSpawnManager : MonoBehaviour
     //To determine where to spawn objects
     public XRRayInteractor ARinteractor;
     public Camera camera;
+    public GameObject selectedObject;
 
 
     public int itemIndex;
@@ -138,6 +139,6 @@ public class ArSpawnManager : MonoBehaviour
 
         //objectSpawned?.Invoke(spawnedObject);
         return true;
-        
+
     }
 }
