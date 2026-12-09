@@ -1,0 +1,143 @@
+using UnityEngine;
+using System;
+using System.Collections.Generic;
+using UnityEngine.XR.Interaction.Toolkit.Utilities;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.XR.ARFoundation;
+using UnityEngine.XR.ARSubsystems;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+
+public class ArSpawnManager : MonoBehaviour
+{
+    [Header("Spawnable database")]
+    public List<GameObject> ringObjects = new List<GameObject>();
+    public List<GameObject> gemObjects = new List<GameObject>();
+    public GameObject spawnedObject;
+
+    [Header("AR Components")]
+    //To determine where to spawn objects
+    public XRRayInteractor ARinteractor;
+    public Camera camera;
+
+
+    public int itemIndex;
+    public int groupIndex;
+
+    [Header("Flags")]
+    private bool attemptSpawn;
+    private bool everHadSelection;
+
+
+    [Header("Settings")]
+    //Area in the view which can objects can be spawned
+    public float viewportPeriphery = 0f;
+    //Only spawn in viewport
+    public bool onlySpawnInView = true;
+
+    void Start()
+    {
+        if (ARinteractor == null)
+        {
+            Debug.LogError("Missing AR Interactor reference, disabling component.", this);
+            enabled = false;
+        }
+    }
+
+    void Update()
+    {
+        // Wait a frame after the Spawn Object input is triggered to actually cast against AR planes and spawn
+        // in order to ensure the touchscreen gestures have finished processing to allow the ray pose driver
+        // to update the pose based on the touch position of the gestures.
+        if (attemptSpawn)
+        {
+            attemptSpawn = false;
+
+            // Cancel the spawn if the select was delayed until the frame after the spawn trigger.
+            // This can happen if the select action uses a different input source than the spawn trigger.
+            if (ARinteractor.hasSelection)
+                return;
+
+            // Don't spawn the object if the tap was over screen space UI.
+            var isPointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(-1);
+            if (!isPointerOverUI && ARinteractor.TryGetCurrentARRaycastHit(out var arRaycastHit))
+            {
+                if (!(arRaycastHit.trackable is ARPlane arPlane))
+                    return;
+
+                //Spawn code here
+                TrySpawnObject(arRaycastHit.pose.position, arPlane.normal);
+            }
+
+            return;
+        }
+
+        var selectState = ARinteractor.logicalSelectState;
+
+        //Check if theres a selection.
+        if (selectState.wasPerformedThisFrame)
+            everHadSelection = ARinteractor.hasSelection;
+
+        //Checks if it ends up on a selection while dragging.
+        else if (selectState.active)
+            everHadSelection |= ARinteractor.hasSelection;
+
+        attemptSpawn = false;
+
+        //if the click is released
+        if (selectState.wasCompletedThisFrame)
+            //No current selection and never had one
+            attemptSpawn = !ARinteractor.hasSelection && !everHadSelection;
+    }
+
+    //To set index when pressed on the button
+    public void setItemIndex(int itemIndexChoice, int groupIndexChoice)
+    {
+        groupIndex = groupIndexChoice;
+        itemIndex = itemIndexChoice;
+    }
+
+    public bool TrySpawnObject(Vector3 spawnPoint, Vector3 spawnNormal)
+    {
+        if (onlySpawnInView)
+        {
+            var inViewMin = viewportPeriphery;
+            var inViewMax = 1f - viewportPeriphery;
+            var pointInViewportSpace = camera.WorldToViewportPoint(spawnPoint);
+            if (pointInViewportSpace.z < 0f || pointInViewportSpace.x > inViewMax || pointInViewportSpace.x < inViewMin ||
+                pointInViewportSpace.y > inViewMax || pointInViewportSpace.y < inViewMin)
+            {
+                Debug.LogWarning("Object spawn point out of view and OnlySpawnInView is set to true.", this);
+                return false;
+            }
+        }
+
+        if (groupIndex == 0)
+        {
+            spawnedObject = Instantiate(ringObjects[itemIndex]);
+        }
+        else if (groupIndex == 1)
+        {
+            spawnedObject = Instantiate(gemObjects[itemIndex]);
+        }
+
+        spawnedObject.transform.parent = transform;
+
+        spawnedObject.transform.position = spawnPoint;
+
+        if (camera == null)
+        {
+            camera = Camera.main;
+        }
+
+        var facePosition = camera.transform.position;
+        var forward = facePosition - spawnPoint;
+        BurstMathUtility.ProjectOnPlane(forward, spawnNormal, out var projectedForward);
+        spawnedObject.transform.rotation = Quaternion.LookRotation(projectedForward, spawnNormal);
+
+        //objectSpawned?.Invoke(spawnedObject);
+        return true;
+        
+    }
+}
