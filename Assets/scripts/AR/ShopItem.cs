@@ -24,6 +24,8 @@ public class ShopItem : MonoBehaviour
     public itemType type;
     public GameObject uiDisplay;
 
+    public Sprite itemImage;
+
     private void Awake()
     {
         grabInteractable = gameObject.GetComponent<XRGrabInteractable>();

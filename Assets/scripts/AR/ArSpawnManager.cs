@@ -11,6 +11,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class ArSpawnManager : MonoBehaviour
 {
+    public static ArSpawnManager Instance;
+
     [Header("Spawnable database")]
     public List<GameObject> ringObjects = new List<GameObject>();
     public List<GameObject> gemObjects = new List<GameObject>();
@@ -36,6 +38,18 @@ public class ArSpawnManager : MonoBehaviour
     public float viewportPeriphery = 0f;
     //Only spawn in viewport
     public bool onlySpawnInView = true;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            Instance = this;
+        }
+    }
 
     void Start()
     {
@@ -90,13 +104,6 @@ public class ArSpawnManager : MonoBehaviour
         if (selectState.wasCompletedThisFrame)
             //No current selection and never had one
             attemptSpawn = !ARinteractor.hasSelection && !everHadSelection;
-    }
-
-    //To set index when pressed on the button
-    public void setItemIndex(int itemIndexChoice, int groupIndexChoice)
-    {
-        groupIndex = groupIndexChoice;
-        itemIndex = itemIndexChoice;
     }
 
     public bool TrySpawnObject(Vector3 spawnPoint, Vector3 spawnNormal)

@@ -581,3 +581,4 @@ MonoBehaviour:
   price: 0
   type: 0
   uiDisplay: {fileID: 3412102330554008474}
+  itemImage: {fileID: 7681201850867341242, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
