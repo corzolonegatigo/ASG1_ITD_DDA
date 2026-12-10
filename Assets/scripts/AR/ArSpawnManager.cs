@@ -32,12 +32,16 @@ public class ArSpawnManager : MonoBehaviour
     private bool attemptSpawn;
     private bool everHadSelection;
 
+    public List<GameObject> spawnedRings = new List<GameObject>();
+    public List<GameObject> spawnedGems = new List<GameObject>();
+
 
     [Header("Settings")]
     //Area in the view which can objects can be spawned
     public float viewportPeriphery = 0f;
     //Only spawn in viewport
     public bool onlySpawnInView = true;
+    public bool replacement = false;
 
     private void Awake()
     {
@@ -102,8 +106,25 @@ public class ArSpawnManager : MonoBehaviour
 
         //if the click is released
         if (selectState.wasCompletedThisFrame)
+        {
             //No current selection and never had one
             attemptSpawn = !ARinteractor.hasSelection && !everHadSelection;
+
+            //Make sure the item that is being spawned isnt more than 3!
+            if (attemptSpawn && ((groupIndex == 0 && spawnedRings.Count >= 3) || (groupIndex == 1 && spawnedGems.Count >= 3)))
+            {
+                attemptSpawn = false;
+
+                if (groupIndex == 0)
+                {
+                    //Open UI to say too many rings
+                }
+                else if (groupIndex == 1)
+                {
+                    //Open UI to say too many gems
+                }
+            }
+        }
     }
 
     public bool TrySpawnObject(Vector3 spawnPoint, Vector3 spawnNormal)
@@ -124,10 +145,12 @@ public class ArSpawnManager : MonoBehaviour
         if (groupIndex == 0)
         {
             spawnedObject = Instantiate(ringObjects[itemIndex]);
+            spawnedRings.Add(spawnedObject);
         }
         else if (groupIndex == 1)
         {
             spawnedObject = Instantiate(gemObjects[itemIndex]);
+            spawnedGems.Add(spawnedObject);
         }
 
         spawnedObject.transform.parent = transform;
@@ -139,10 +162,18 @@ public class ArSpawnManager : MonoBehaviour
             camera = Camera.main;
         }
 
-        var facePosition = camera.transform.position;
-        var forward = facePosition - spawnPoint;
-        BurstMathUtility.ProjectOnPlane(forward, spawnNormal, out var projectedForward);
-        spawnedObject.transform.rotation = Quaternion.LookRotation(projectedForward, spawnNormal);
+        if (replacement)
+        {
+            spawnedObject.transform.Rotate(spawnNormal);
+            replacement = false;
+        }
+        else
+        {
+            var facePosition = camera.transform.position;
+            var forward = facePosition - spawnPoint;
+            BurstMathUtility.ProjectOnPlane(forward, spawnNormal, out var projectedForward);
+            spawnedObject.transform.rotation = Quaternion.LookRotation(projectedForward, spawnNormal);
+        }
 
         //objectSpawned?.Invoke(spawnedObject);
         return true;

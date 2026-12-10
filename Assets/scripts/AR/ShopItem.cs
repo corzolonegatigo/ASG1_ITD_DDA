@@ -69,8 +69,13 @@ public class ShopItem : MonoBehaviour
     public void openUI(SelectEnterEventArgs args)
     {
         if (uiDisplay != null && args.interactorObject is XRRayInteractor)
+        {
             ARUIManager.Instance.selectedObject = gameObject;
             uiDisplay.SetActive(true);
+
+            if ((type == itemType.customRing && ArSpawnManager.Instance.groupIndex == 0) || (type == itemType.customGem && ArSpawnManager.Instance.groupIndex == 1))
+                ARUIManager.Instance.SetArHeader();
+        }
     }
 
     public void closeUI()

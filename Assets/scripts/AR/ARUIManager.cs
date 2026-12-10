@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using UnityEngine.Rendering;
+using System.Data;
 
 public class ARUIManager : MonoBehaviour
 {
@@ -84,9 +85,7 @@ public class ARUIManager : MonoBehaviour
     }
 
     private void ItemSelect(int item)
-    {
-
-        Debug.Log(item);
+    {  
         ArSpawnManager.Instance.itemIndex = item;
 
         foreach (Button button in spawnedButtons)
@@ -97,6 +96,22 @@ public class ARUIManager : MonoBehaviour
         if (spawnedButtons[item] != null)
         {
             spawnedButtons[item].image.enabled = true;
+        }
+
+        if(selectedObject != null)
+        {
+            if ((ArSpawnManager.Instance.groupIndex == 0 && selectedObject.GetComponent<ShopItem>().type == ShopItem.itemType.customRing) || (ArSpawnManager.Instance.groupIndex == 1 && selectedObject.GetComponent<ShopItem>().type == ShopItem.itemType.customGem))
+            {
+                ArSpawnManager.Instance.replacement = true;
+                ArSpawnManager.Instance.TrySpawnObject(selectedObject.transform.position, selectedObject.transform.rotation.eulerAngles);
+                DeleteObject();
+            }
+            else
+            {
+                selectedObject.GetComponent<ShopItem>().closeUI();
+
+                selectedObject = null;
+            }
         }
     }
 
@@ -115,6 +130,8 @@ public class ARUIManager : MonoBehaviour
                 newButton.onClick.AddListener(() => ItemSelect(index));
                 spawnedButtons.Add(newButton);
 
+                newButton.gameObject.transform.name = ArSpawnManager.Instance.ringObjects[index].GetComponent<ShopItem>().name;
+
                 if (ArSpawnManager.Instance.ringObjects[index].GetComponent<ShopItem>().itemImage != null)
                     newButton.transform.Find("ItemDisplayImage").GetComponent<Image>().sprite = ArSpawnManager.Instance.ringObjects[index].GetComponent<ShopItem>().itemImage;
             }
@@ -130,6 +147,8 @@ public class ARUIManager : MonoBehaviour
                 newButton.onClick.AddListener(() => ItemSelect(index));
                 spawnedButtons.Add(newButton);
 
+                newButton.gameObject.transform.name = ArSpawnManager.Instance.gemObjects[index].GetComponent<ShopItem>().name;
+
                 if (ArSpawnManager.Instance.gemObjects[index].GetComponent<ShopItem>().itemImage != null)
                     newButton.transform.Find("ItemDisplayImage").GetComponent<Image>().sprite = ArSpawnManager.Instance.gemObjects[index].GetComponent<ShopItem>().itemImage;
             }
@@ -144,5 +163,60 @@ public class ARUIManager : MonoBehaviour
         }
 
         spawnedButtons.Clear();
+    }
+
+    public void DeleteObject()
+    {
+        if(selectedObject == null)
+        {
+            //Show error message
+        }
+        else
+        {
+            switch (selectedObject.GetComponent<ShopItem>().type)
+            {
+                case ShopItem.itemType.customRing:
+                    ArSpawnManager.Instance.spawnedRings.Remove(selectedObject);
+                    break;
+                case ShopItem.itemType.customGem:
+                    ArSpawnManager.Instance.spawnedGems.Remove(selectedObject);
+                    break;
+            }
+
+            Destroy(selectedObject.gameObject);
+        }
+    }
+
+    public void ClearSpace()
+    {
+        if(ArSpawnManager.Instance.spawnedRings.Count == 0 && ArSpawnManager.Instance.spawnedGems.Count == 0)
+        {
+            //Display error UI
+        }
+        else
+        {
+            foreach (GameObject item in ArSpawnManager.Instance.spawnedRings)
+            {
+                Destroy(item);
+            }
+
+            foreach (GameObject item2 in ArSpawnManager.Instance.spawnedGems)
+            {
+                Destroy(item2);
+            }
+
+            ArSpawnManager.Instance.spawnedGems.Clear();
+            ArSpawnManager.Instance.spawnedRings.Clear();
+        }
+    }
+
+    public void SetArHeader()
+    {
+        foreach (Button button in spawnedButtons)
+        {
+            button.image.enabled = false;
+        }
+
+        scrollContent.transform.Find(selectedObject.GetComponent<ShopItem>().name).GetComponent<Image>().enabled = true;
     }
 }
