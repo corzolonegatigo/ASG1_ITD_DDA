@@ -52,7 +52,7 @@ public class ShopItem : MonoBehaviour
         setUpUI();
 
 
-        if(ArCartManager.instance.selectedObject != gameObject)
+        if(ARUIManager.Instance.selectedObject != gameObject)
         {
             closeUI();
         }
@@ -67,7 +67,7 @@ public class ShopItem : MonoBehaviour
     public void openUI(SelectEnterEventArgs args)
     {
         if (uiDisplay != null && args.interactorObject is XRRayInteractor)
-            ArCartManager.instance.selectedObject = gameObject;
+            ARUIManager.Instance.selectedObject = gameObject;
             uiDisplay.SetActive(true);
     }
 
@@ -85,8 +85,8 @@ public class ShopItem : MonoBehaviour
                 if (socketInteractor.hasSelection)
                 {
                     //Adds ring + gem as a whole
-                    ArCartManager.instance.cart.Add(gameObject);
-                    ArCartManager.instance.cart.Add(socketInteractor.firstInteractableSelected.transform.gameObject);
+                    ArCartManager.Instance.cart.Add(gameObject);
+                    ArCartManager.Instance.cart.Add(socketInteractor.firstInteractableSelected.transform.gameObject);
                 }
                 break;
             case itemType.customGem:
@@ -97,15 +97,20 @@ public class ShopItem : MonoBehaviour
                         if (interactor is XRSocketInteractor)
                         {
                             //Adds ring + gem as a whole
-                            ArCartManager.instance.cart.Add(gameObject);
-                            ArCartManager.instance.cart.Add(interactor.transform.gameObject);
+                            ArCartManager.Instance.cart.Add(gameObject);
+                            ArCartManager.Instance.cart.Add(interactor.transform.gameObject);
                         }
                     }
                 }
                 break;
             case itemType.shopItem:
-                ArCartManager.instance.cart.Add(gameObject);
+                ArCartManager.Instance.cart.Add(gameObject);
                 break;
         }
+    }
+
+    public void ExpandUI()
+    {
+        ARUIManager.Instance.OpenUi();
     }
 }
