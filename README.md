@@ -3,3 +3,6 @@
 
 
 ### Create an AR app.
+
+
+svg assets taken from https://www.svgrepo.com/vectors/[https://www.svgrepo.com/vectors/]

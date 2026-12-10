@@ -108,11 +108,13 @@ public class LogInOutHandler : MonoBehaviour
                     error_msg.text = "password resets are temporarily disabled.";
                 } else
                 {
-                    pw_reset_text.SetActive(true);
+                    UIManager.Instance.ResetPWSuccessNotif();
                 }
                 
             });
     }
+
+    
     public void LogOut()
     {
         FirebaseAuth.DefaultInstance.SignOut();

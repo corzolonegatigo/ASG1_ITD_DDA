@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class UIManager : MonoBehaviour
@@ -13,6 +14,7 @@ public class UIManager : MonoBehaviour
     public GameObject homePanel;
     public GameObject zodiacRecPanel;
     public GameObject UIDec;
+    public CanvasGroup PwResetPopup;
 
     private GameObject[] screens;
     public void SwitchScreens(int idx) // not the most intuitive, but -1 (oor) to turn of all
@@ -44,6 +46,34 @@ public class UIManager : MonoBehaviour
                 UIDec.SetActive(true);
             }
         }
+    }
+
+    // wrap a ienumerator using coroutine to create an animated popup. popup is uninteractible
+    public void ResetPWSuccessNotif()
+    
+    {
+        PwResetPopup.gameObject.SetActive(true);
+        StartCoroutine(FadeInOut(0f, 100f, true));
+        StartCoroutine(FadeInOut(100f, 0f, false));
+        PwResetPopup.gameObject.SetActive(false);
+    }
+
+    private IEnumerator FadeInOut(float start, float end, bool active)
+    {
+        PwResetPopup.blocksRaycasts = true;
+
+        float t = 0.0f;
+        float duration = 1.0f;
+        while (t < duration)
+        {
+            t += Time.unscaledDeltaTime;
+            PwResetPopup.alpha = Mathf.Lerp(start, end, t / duration);
+            yield return null;
+        }
+
+        PwResetPopup.alpha = end;
+        PwResetPopup.blocksRaycasts = active; // in case it does some weird shit
+        yield return new WaitForSeconds(1.5f);
     }
 
     void Awake()

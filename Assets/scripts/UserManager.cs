@@ -28,13 +28,6 @@ public class UserManager : MonoBehaviour
     public string zodiac;
     public UnityEngine.Object[] customRings;
 
-    // screens 
-    public GameObject usernameSetupPanel;
-    public GameObject dobSetupPanel;
-    public GameObject signupPanel;
-    public GameObject homePanel;
-    public GameObject loginPanel;
-
     // home page greeting text
     [SerializeField]
     private TMP_Text NameText;

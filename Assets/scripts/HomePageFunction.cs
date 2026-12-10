@@ -35,7 +35,7 @@ public class HomePageFunction : MonoBehaviour
             reccoTitle.text = recData.name;
             reccoDesc.text = recData.desc;
             reccoIMG.sprite = Resources.Load<Sprite>($"{recData.img_name}");
-            reccoZodiac.text = $"In 2026, {UserManager.Instance.zodiac}s should buy...";
+            reccoZodiac.text = $"In 2026, those born in the year of the {UserManager.Instance.zodiac} should buy...";
             UIManager.Instance.SwitchScreens(5);
         }
     }
