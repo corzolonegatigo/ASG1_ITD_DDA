@@ -1,0 +1,111 @@
+using UnityEngine;
+using System;
+using TMPro;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Samples.ARStarterAssets;
+
+public class ShopItem : MonoBehaviour
+{
+    XRSocketInteractor socketInteractor;
+    XRGrabInteractable grabInteractable;
+
+    public enum itemType
+    {
+        customRing,
+        customGem,
+        shopItem
+    }
+
+    public string name;
+    public string description;
+    public float price;
+    public itemType type;
+    public GameObject uiDisplay;
+
+    private void Awake()
+    {
+        grabInteractable = gameObject.GetComponent<XRGrabInteractable>();
+
+        switch (type)
+        {
+            case itemType.customRing:
+                grabInteractable = gameObject.GetComponent<XRGrabInteractable>();
+                socketInteractor = gameObject.GetComponent<XRSocketInteractor>();
+                break;
+        }
+    }
+
+    private void OnEnable()
+    {
+        grabInteractable.selectEntered.AddListener(openUI);
+    }
+
+    private void OnDisable()
+    {
+        grabInteractable.selectEntered.AddListener(openUI);
+    }
+
+    private void Update()
+    {
+        setUpUI();
+
+
+        if(ArCartManager.instance.selectedObject != gameObject)
+        {
+            closeUI();
+        }
+    }
+
+    public void setUpUI()
+    {
+        uiDisplay.transform.LookAt(Camera.main.transform.position);
+    //  uiDisplay.GetComponent<TMP_Text>().text = description;
+    }
+
+    public void openUI(SelectEnterEventArgs args)
+    {
+        if (uiDisplay != null && args.interactorObject is XRRayInteractor)
+            ArCartManager.instance.selectedObject = gameObject;
+            uiDisplay.SetActive(true);
+    }
+
+    public void closeUI()
+    {
+        if (uiDisplay != null)
+            uiDisplay.SetActive(false);
+    }
+
+    public void AddToCart()
+    {
+        switch (type)
+        {
+            case itemType.customRing:
+                if (socketInteractor.hasSelection)
+                {
+                    //Adds ring + gem as a whole
+                    ArCartManager.instance.cart.Add(gameObject);
+                    ArCartManager.instance.cart.Add(socketInteractor.firstInteractableSelected.transform.gameObject);
+                }
+                break;
+            case itemType.customGem:
+                if(grabInteractable.isSelected)
+                {
+                    foreach (var interactor in grabInteractable.interactorsSelecting)
+                    {
+                        if (interactor is XRSocketInteractor)
+                        {
+                            //Adds ring + gem as a whole
+                            ArCartManager.instance.cart.Add(gameObject);
+                            ArCartManager.instance.cart.Add(interactor.transform.gameObject);
+                        }
+                    }
+                }
+                break;
+            case itemType.shopItem:
+                ArCartManager.instance.cart.Add(gameObject);
+                break;
+        }
+    }
+}
