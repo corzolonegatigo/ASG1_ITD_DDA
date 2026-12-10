@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
     public GameObject dobSetupPanel;
     public GameObject homePanel;
     public GameObject zodiacRecPanel;
+    public GameObject UIDec;
 
     private GameObject[] screens;
     public void SwitchScreens(int idx) // not the most intuitive, but -1 (oor) to turn of all
@@ -22,6 +23,11 @@ public class UIManager : MonoBehaviour
             {
                 screen.SetActive(false);
             }
+
+            if (UIDec.activeSelf)
+            {
+                UIDec.SetActive(false);
+            }
         }
         for (int i = 0; i < screens.Length; i++)
         {
@@ -31,6 +37,11 @@ public class UIManager : MonoBehaviour
             } else
             {
                 screens[i].SetActive(false);
+            }
+
+            if (!UIDec.activeSelf)
+            {
+                UIDec.SetActive(true);
             }
         }
     }
