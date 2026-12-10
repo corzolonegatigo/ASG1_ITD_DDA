@@ -8,6 +8,8 @@ using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEditor;
+using UnityEditor.Search;
 
 public class ArSpawnManager : MonoBehaviour
 {
@@ -34,6 +36,8 @@ public class ArSpawnManager : MonoBehaviour
 
     public List<GameObject> spawnedRings = new List<GameObject>();
     public List<GameObject> spawnedGems = new List<GameObject>();
+
+    public Dictionary<int, GameObject> prefabDatabase = new Dictionary<int, GameObject>();
 
 
     [Header("Settings")]
@@ -62,6 +66,8 @@ public class ArSpawnManager : MonoBehaviour
             Debug.LogError("Missing AR Interactor reference, disabling component.", this);
             enabled = false;
         }
+
+        SetUpDatabase();
     }
 
     void Update()
@@ -124,6 +130,19 @@ public class ArSpawnManager : MonoBehaviour
                     //Open UI to say too many gems
                 }
             }
+        }
+    }
+
+    public void SetUpDatabase()
+    {
+        List<GameObject> tempData = new List<GameObject>();
+
+        tempData.AddRange(gemObjects);
+        tempData.AddRange(ringObjects);
+
+        foreach(GameObject item in tempData)
+        {
+            prefabDatabase.Add(item.GetComponent<ShopItem>().itemID, item);
         }
     }
 

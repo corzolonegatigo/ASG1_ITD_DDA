@@ -23,6 +23,10 @@ public class ShopItem : MonoBehaviour
     public float price;
     public itemType type;
     public GameObject uiDisplay;
+    public int itemID;
+
+    //For custom item (Save the pair)
+    public GameObject pair;
 
     public Sprite itemImage;
 
@@ -92,8 +96,8 @@ public class ShopItem : MonoBehaviour
                 if (socketInteractor.hasSelection)
                 {
                     //Adds ring + gem as a whole
-                    ArCartManager.Instance.cart.Add(gameObject);
-                    ArCartManager.Instance.cart.Add(socketInteractor.firstInteractableSelected.transform.gameObject);
+                    ArCartManager.Instance.cart.Add(itemID);
+                    ArCartManager.Instance.cart.Add(socketInteractor.firstInteractableSelected.transform.gameObject.GetComponent<ShopItem>().itemID);
                 }
                 break;
             case itemType.customGem:
@@ -104,14 +108,14 @@ public class ShopItem : MonoBehaviour
                         if (interactor is XRSocketInteractor)
                         {
                             //Adds ring + gem as a whole
-                            ArCartManager.Instance.cart.Add(gameObject);
-                            ArCartManager.Instance.cart.Add(interactor.transform.gameObject);
+                            ArCartManager.Instance.cart.Add(itemID);
+                            ArCartManager.Instance.cart.Add(interactor.transform.gameObject.GetComponent<ShopItem>().itemID);
                         }
                     }
                 }
                 break;
             case itemType.shopItem:
-                ArCartManager.Instance.cart.Add(gameObject);
+                ArCartManager.Instance.cart.Add(itemID);
                 break;
         }
     }

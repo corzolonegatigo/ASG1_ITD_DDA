@@ -578,7 +578,9 @@ MonoBehaviour:
   name: Diamond
   description: Diamonds open around it like petals catching the first light of dawn,
     a gentle wish for the joy of new beginnings.
-  price: 0
+  price: 500
   type: 1
   uiDisplay: {fileID: 3412102330554008474}
+  itemID: 1
+  pair: {fileID: 0}
   itemImage: {fileID: 7681201850867341242, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
