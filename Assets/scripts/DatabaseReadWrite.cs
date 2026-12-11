@@ -153,7 +153,7 @@ public class DatabaseReadWrite : MonoBehaviour
 
 
     // track popularity of certain jewels
-    public async void TrackPurchaseStatistics(string name, string itemPair, int price)
+    public async void TrackPurchaseStatistics(string name, string itemPair, float price)
     {
         // checking if path exists, gets data if exists
         // else, return null.

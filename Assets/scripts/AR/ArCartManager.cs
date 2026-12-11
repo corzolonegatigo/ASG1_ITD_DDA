@@ -17,6 +17,8 @@ public class ArCartManager : MonoBehaviour
 
     public List<GameObject> createdUiItems = new List<GameObject>();
 
+    public Button pay;
+
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -70,5 +72,27 @@ public class ArCartManager : MonoBehaviour
         {
             Destroy(removeItem);
         }
+    }
+
+    public void PayItems()
+    {
+        ArSpawnManager arSpawnManager = ArSpawnManager.Instance;
+        for (int i = 0; i < cart.Count; i++)
+        {
+            ShopItem item = arSpawnManager.prefabDatabase[cart[i]].GetComponent<ShopItem>();
+
+            if (item.type == ShopItem.itemType.shopItem)
+            {
+                DatabaseReadWrite.Instance.TrackPurchaseStatistics(item.name, "bundled", item.price);
+            }
+            else if (item.type != ShopItem.itemType.shopItem)
+            {
+                i++;
+                ShopItem item2 = arSpawnManager.prefabDatabase[cart[i]].GetComponent<ShopItem>();
+                DatabaseReadWrite.Instance.TrackPurchaseStatistics(item.name, item2.name, item.price+item2.price);
+            }
+        }
+
+        cart.Clear();
     }
 }

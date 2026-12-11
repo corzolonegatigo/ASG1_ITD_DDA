@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using UnityEngine.Rendering;
 using System.Data;
+using JetBrains.Annotations;
 
 public class ARUIManager : MonoBehaviour
 {
@@ -24,6 +25,14 @@ public class ARUIManager : MonoBehaviour
 
     public List<Button> spawnedButtons = new List<Button>();
 
+    public Button Ring1;
+    public Button Ring2;
+
+    public TMP_Text ShopItemName;
+    public TMP_Text ShopItemDescription;
+    public TMP_Text ShopItemPrice;
+    public Image ShopItemIcon;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -40,6 +49,9 @@ public class ARUIManager : MonoBehaviour
     {
         ringSection.onClick.AddListener(() => CategorySelect(0));
         gemSection.onClick.AddListener(() => CategorySelect(1));
+
+        Ring1.onClick.AddListener(() => ShopChooseRing(31));
+        Ring2.onClick.AddListener(() => ShopChooseRing(32));
     }
 
     private void Start()
@@ -218,5 +230,18 @@ public class ARUIManager : MonoBehaviour
         }
 
         scrollContent.transform.Find(selectedObject.GetComponent<ShopItem>().name).GetComponent<Image>().enabled = true;
+    }
+
+    public void ShopChooseRing(int showID)
+    {
+        ArSpawnManager.Instance.shopView = true;
+        ArSpawnManager.Instance.itemToShowID = showID;
+
+        ShopItemName.text = ArSpawnManager.Instance.prefabDatabase[showID].GetComponent<ShopItem>().name;
+        ShopItemDescription.text = ArSpawnManager.Instance.prefabDatabase[showID].GetComponent<ShopItem>().description;
+        ShopItemPrice.text = "Price: " + ArSpawnManager.Instance.prefabDatabase[showID].GetComponent<ShopItem>().price;
+        ShopItemIcon.sprite = ArSpawnManager.Instance.prefabDatabase[showID].GetComponent<ShopItem>().itemImage;
+
+        ArSpawnManager.Instance.EnterShopView();
     }
 }

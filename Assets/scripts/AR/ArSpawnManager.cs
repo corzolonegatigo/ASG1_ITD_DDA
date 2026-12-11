@@ -10,6 +10,7 @@ using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEditor;
 using UnityEditor.Search;
+using UnityEngine.UI;
 
 public class ArSpawnManager : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class ArSpawnManager : MonoBehaviour
     public List<GameObject> ringObjects = new List<GameObject>();
     public List<GameObject> gemObjects = new List<GameObject>();
     public GameObject spawnedObject;
+
+    public int itemToShowID = 0;
 
     [Header("AR Components")]
     //To determine where to spawn objects
@@ -36,8 +39,12 @@ public class ArSpawnManager : MonoBehaviour
 
     public List<GameObject> spawnedRings = new List<GameObject>();
     public List<GameObject> spawnedGems = new List<GameObject>();
+    public GameObject shopSpawn;
+    public List<GameObject> shopItems = new List<GameObject>();
 
     public Dictionary<int, GameObject> prefabDatabase = new Dictionary<int, GameObject>();
+
+    public int shopViewSpawnCount = 0;
 
 
     [Header("Settings")]
@@ -46,6 +53,8 @@ public class ArSpawnManager : MonoBehaviour
     //Only spawn in viewport
     public bool onlySpawnInView = true;
     public bool replacement = false;
+
+    public bool shopView = false;
 
     private void Awake()
     {
@@ -139,6 +148,7 @@ public class ArSpawnManager : MonoBehaviour
 
         tempData.AddRange(gemObjects);
         tempData.AddRange(ringObjects);
+        tempData.AddRange(shopItems);
 
         foreach(GameObject item in tempData)
         {
@@ -161,15 +171,25 @@ public class ArSpawnManager : MonoBehaviour
             }
         }
 
-        if (groupIndex == 0)
+        if(!shopView)
         {
-            spawnedObject = Instantiate(ringObjects[itemIndex]);
-            spawnedRings.Add(spawnedObject);
+            if (groupIndex == 0)
+            {
+                spawnedObject = Instantiate(ringObjects[itemIndex]);
+                spawnedRings.Add(spawnedObject);
+            }
+            else if (groupIndex == 1)
+            {
+                spawnedObject = Instantiate(gemObjects[itemIndex]);
+                spawnedGems.Add(spawnedObject);
+            }
         }
-        else if (groupIndex == 1)
+        else if(shopView && shopViewSpawnCount == 0)
         {
-            spawnedObject = Instantiate(gemObjects[itemIndex]);
-            spawnedGems.Add(spawnedObject);
+            spawnedObject = Instantiate(prefabDatabase[itemToShowID]);
+            shopSpawn = spawnedObject;
+
+            shopViewSpawnCount++;
         }
 
         spawnedObject.transform.parent = transform;
@@ -197,5 +217,21 @@ public class ArSpawnManager : MonoBehaviour
         //objectSpawned?.Invoke(spawnedObject);
         return true;
 
+    }
+
+    public void EnterShopView()
+    {
+        Button listener = GameObject.Find("AddToCartShop").GetComponent<Button>();
+        listener.onClick.AddListener(prefabDatabase[itemToShowID].gameObject.GetComponent<ShopItem>().AddToCart);
+    }
+
+    public void CloseShopView()
+    {
+        Destroy(shopSpawn);
+        shopSpawn = null;
+        shopViewSpawnCount = 0;
+
+        Button listener = GameObject.Find("AddToCartShop").GetComponent<Button>();
+        listener.onClick.RemoveAllListeners();
     }
 }

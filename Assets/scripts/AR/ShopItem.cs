@@ -5,6 +5,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Samples.ARStarterAssets;
+using UnityEngine.UI;
 
 public class ShopItem : MonoBehaviour
 {
@@ -24,6 +25,11 @@ public class ShopItem : MonoBehaviour
     public itemType type;
     public GameObject uiDisplay;
     public int itemID;
+
+    public Button cartButton;
+    public Button saveButton;
+
+    public TMP_Text descriptionItem;
 
     //For custom item (Save the pair)
     public GameObject pair;
@@ -67,25 +73,36 @@ public class ShopItem : MonoBehaviour
     public void setUpUI()
     {
         uiDisplay.transform.LookAt(Camera.main.transform.position);
-    //  uiDisplay.GetComponent<TMP_Text>().text = description;
+        
+        if(descriptionItem != null)
+        {
+            descriptionItem.text = description;
+        }
+        
     }
 
     public void openUI(SelectEnterEventArgs args)
     {
-        if (uiDisplay != null && args.interactorObject is XRRayInteractor)
+        if(ArSpawnManager.Instance.shopView == false)
         {
-            ARUIManager.Instance.selectedObject = gameObject;
-            uiDisplay.SetActive(true);
+            if (uiDisplay != null && args.interactorObject is XRRayInteractor)
+            {
+                ARUIManager.Instance.selectedObject = gameObject;
+                uiDisplay.SetActive(true);
 
-            if ((type == itemType.customRing && ArSpawnManager.Instance.groupIndex == 0) || (type == itemType.customGem && ArSpawnManager.Instance.groupIndex == 1))
-                ARUIManager.Instance.SetArHeader();
+                if ((type == itemType.customRing && ArSpawnManager.Instance.groupIndex == 0) || (type == itemType.customGem && ArSpawnManager.Instance.groupIndex == 1))
+                    ARUIManager.Instance.SetArHeader();
+            }
         }
     }
 
     public void closeUI()
     {
-        if (uiDisplay != null)
-            uiDisplay.SetActive(false);
+        if (ArSpawnManager.Instance.shopView == false)
+        {
+            if (uiDisplay != null)
+                uiDisplay.SetActive(false);
+        }
     }
 
     public void AddToCart()
@@ -124,4 +141,34 @@ public class ShopItem : MonoBehaviour
     {
         ARUIManager.Instance.OpenUi();
     }
+
+    public void SaveRing()
+    {
+        switch (type)
+        {
+            case itemType.customRing:
+                if (socketInteractor.hasSelection)
+                {
+                    //Adds ring + gem as a whole
+                    UserManager.Instance.user.customRings.Add(itemID, socketInteractor.firstInteractableSelected.transform.gameObject.GetComponent<ShopItem>().itemID);
+                }
+                break;
+            case itemType.customGem:
+                if (grabInteractable.isSelected)
+                {
+                    foreach (var interactor in grabInteractable.interactorsSelecting)
+                    {
+                        if (interactor is XRSocketInteractor)
+                        {
+                            //Adds ring + gem as a whole
+                            UserManager.Instance.user.customRings.Add(itemID, interactor.transform.gameObject.GetComponent<ShopItem>().itemID);
+                        }
+                    }
+                }
+                break;
+        }
+
+        DatabaseReadWrite.Instance.WriteUser(UserManager.Instance.UID);
+    }
+        
 }
