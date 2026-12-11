@@ -5,6 +5,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Samples.ARStarterAssets;
+using UnityEngine.UI;
 
 public class ShopItem : MonoBehaviour
 {
@@ -22,7 +23,9 @@ public class ShopItem : MonoBehaviour
     public string description;
     public float price;
     public itemType type;
+    public TMP_Text descriptionItem;
     public GameObject uiDisplay;
+    public Button cartButton;
     public int itemID;
 
     //For custom item (Save the pair)
@@ -46,13 +49,15 @@ public class ShopItem : MonoBehaviour
     private void OnEnable()
     {
         grabInteractable.selectEntered.AddListener(openUI);
+        if (cartButton != null) {cartButton.onClick.AddListener(AddToCart);}
+        
     }
 
     private void OnDisable()
     {
         grabInteractable.selectEntered.AddListener(openUI);
+        cartButton.onClick.RemoveListener(AddToCart);
     }
-
     private void Update()
     {
         setUpUI();
@@ -67,7 +72,10 @@ public class ShopItem : MonoBehaviour
     public void setUpUI()
     {
         uiDisplay.transform.LookAt(Camera.main.transform.position);
-    //  uiDisplay.GetComponent<TMP_Text>().text = description;
+        if(descriptionItem != null)
+        {
+            descriptionItem.text = description;
+        }
     }
 
     public void openUI(SelectEnterEventArgs args)
