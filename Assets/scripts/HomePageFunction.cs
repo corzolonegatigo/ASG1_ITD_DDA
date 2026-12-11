@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using TMPro;
+using Unity.XR.CoreUtils;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,8 @@ public class HomePageFunction : MonoBehaviour
     private Image reccoIMG;
     [SerializeField]
     private TMP_Text reccoZodiac;
+
+    private bool showed_zodiac;
     
     public void Toggle_AR_Ring()
     {
@@ -29,7 +32,7 @@ public class HomePageFunction : MonoBehaviour
     public async Task Show_Zodiac_Recommendation()
     {
         ZodiacRec recData = await DatabaseReadWrite.Instance.GetZodiacRec();
-
+        UIManager.Instance.SwitchScreens(5);
         if (recData != null)
         {
             reccoTitle.text = recData.name;
@@ -38,5 +41,17 @@ public class HomePageFunction : MonoBehaviour
             reccoZodiac.text = $"In 2026, those born in the year of the {UserManager.Instance.zodiac} should buy...";
             UIManager.Instance.SwitchScreens(5);
         }
+    }
+
+    async void OnEnable()
+    {
+        Debug.Log("hi");
+        if (!showed_zodiac) {await Show_Zodiac_Recommendation();}
+        showed_zodiac = true;
+    }
+
+    void Awake()
+    {
+        showed_zodiac = false;
     }
 }

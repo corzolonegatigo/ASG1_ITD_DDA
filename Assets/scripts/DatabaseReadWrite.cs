@@ -53,17 +53,32 @@ public class DatabaseReadWrite : MonoBehaviour
         
         // json conversion
         string userJSON = JsonUtility.ToJson(UserManager.Instance.user);
-
+        UnityEngine.Debug.Log(userJSON);
+        UnityEngine.Debug.Log(UID);
         // write to firebase
         UserManager.Instance.databaseRef
             .Child("users")
             .Child(UID)
-            .SetRawJsonValueAsync(userJSON);
+            .SetRawJsonValueAsync(userJSON)
+            .ContinueWithOnMainThread(task =>
+            {
+                if (task.IsFaulted)
+                {
+                    UnityEngine.Debug.Log("failed");
+                    UnityEngine.Debug.LogError(task.Exception);
+                } else if (task.IsCanceled)
+                {
+                    UnityEngine.Debug.Log("cancelled");
+                }
+            });
 
     }
 
     public async Task GetUserDat(string UID) // assume have ui, else probably use username?
     {
+        if (UID == "") {return;}
+        UnityEngine.Debug.Log(UID);
+        UnityEngine.Debug.Log(UserManager.Instance.databaseRef);
         await UserManager.Instance.databaseRef
             .Child("users")
             .Child(UID)
@@ -83,6 +98,8 @@ public class DatabaseReadWrite : MonoBehaviour
                 } else // no other error cases
                 {
                     string userDatRaw = task.Result.GetRawJsonValue();
+                    UnityEngine.Debug.Log("running get dat");
+                    UnityEngine.Debug.Log(userDatRaw);
                     User userLow = JsonUtility.FromJson<User>(userDatRaw); // local var within func 
 
                     // reassign local user dat

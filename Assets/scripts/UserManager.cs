@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using Firebase;
 using Firebase.Auth;
 using Firebase.Database;
+using Firebase.Extensions;
 using TMPro;
 using UnityEngine;
 
@@ -28,7 +30,8 @@ public class UserManager : MonoBehaviour
     public string email;
     public DateTime dateOfBirth;
     public string zodiac;
-    public UnityEngine.Object[] customRings;
+    public string UID;
+    public Dictionary<int, int> customRings;
 
     // home page greeting text
     [SerializeField]
@@ -73,11 +76,14 @@ public class UserManager : MonoBehaviour
         UsernameTextProfile.text = username;
     }
 
-    void SetScreenBaseOnLoginState()
+    async void SetScreenBaseOnLoginState()
     {
+
+        
         if (FirebaseAuth.DefaultInstance.CurrentUser != mUser)
         {
             bool signedIn = mUser != FirebaseAuth.DefaultInstance.CurrentUser && FirebaseAuth.DefaultInstance.CurrentUser != null;
+            Debug.Log(signedIn);
             if (!signedIn && mUser == null)
             {
                 // signed out
@@ -85,7 +91,34 @@ public class UserManager : MonoBehaviour
             } else
             {
                 // signed in
-                UIManager.Instance.SwitchScreens(4);
+                
+                // determine if user dat exists
+                await DatabaseReadWrite.Instance.GetUserDat(UID);
+                if (user != null) // for some reason
+                {
+                    Debug.Log(user);
+                    UIManager.Instance.SwitchScreens(4);
+                    return;
+                }
+                
+                // if no data, force sign them out & delete the account
+                /*
+                FirebaseAuth.DefaultInstance.SignOut();
+                UIManager.Instance.SwitchScreens(0);
+                await FirebaseAuth.DefaultInstance.CurrentUser.DeleteAsync().ContinueWithOnMainThread(task =>
+                {
+                    if (task.IsCanceled) {
+                        Debug.LogError("del was canceled.");
+                        return;
+                    }
+                    if (task.IsFaulted) {
+                        Debug.LogError("del encountered an error: " + task.Exception);
+                        return;
+                    }
+
+                    Debug.Log("User deleted successfully.");
+                });*/
+                
             }
             mUser = FirebaseAuth.DefaultInstance.CurrentUser;
             
@@ -117,6 +150,10 @@ public class UserManager : MonoBehaviour
 
         SetScreenBaseOnLoginState();
         FirebaseApp.CheckAndFixDependenciesAsync();
+
+        Debug.Log(user);
+        Debug.Log(mUser);
+        Debug.Log(zodiac);
     }
 
 }

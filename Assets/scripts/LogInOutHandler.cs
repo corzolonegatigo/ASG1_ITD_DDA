@@ -66,13 +66,15 @@ public class LogInOutHandler : MonoBehaviour
 
                         // get uid
                         // needs to be written like this so we only switch if there is user data.
-                        string UID = authResult.User.UserId;
-                        await DatabaseReadWrite.Instance.GetUserDat(UID);
+                        UserManager.Instance.UID = authResult.User.UserId;
+                        await DatabaseReadWrite.Instance.GetUserDat(UserManager.Instance.UID);
+
+                        Debug.Log(UserManager.Instance.user);
 
                         // could make the function an async bool, but i can also check if some variables are filled;
                         // edge case were user is authenticated, but no user dat exists (which is a case that shouldnt exist, but yea could happen lol)
                         // so if no user dat exists, we can just tell them to make a new account.
-                        if (!(UserManager.Instance.zodiac == ""))
+                        if (!(UserManager.Instance.user == null))
                         {
                             UIManager.Instance.SwitchScreens(4);
                         } else
@@ -98,7 +100,7 @@ public class LogInOutHandler : MonoBehaviour
         if (email.Length < 6 || !email.Contains("@") || !email.Contains("."))
         {
             error_msg.text = "Please enter a valid email address";
-        }
+        } else {error_msg.text = "";}
 
         FirebaseAuth
             .DefaultInstance
@@ -126,12 +128,13 @@ public class LogInOutHandler : MonoBehaviour
     public void LogOut()
     {
         FirebaseAuth.DefaultInstance.SignOut();
-        //UIManager.Instance.SwitchScreens(0);
+        UIManager.Instance.SwitchScreens(0);
         UserManager.Instance.user = null;
+        UserManager.Instance.username = "";
+        UserManager.Instance.UID = "";
     }
     void Start()
     {
         error_msg.text = "";
-        pw_reset_text.SetActive(false);
     }
 }

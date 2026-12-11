@@ -36,8 +36,7 @@ public class AccountSetUp : MonoBehaviour
     private string regexPattern; 
     private Regex validatePasswordInputStrength;
 
-    // key vars for writing / reading from db. kept priv for now (because all this info should be easily extratible anyways). assign here to 
-    private string UID;
+    // key vars for writing / reading from db.
     private string password;
 
 
@@ -86,10 +85,10 @@ public class AccountSetUp : MonoBehaviour
                          Debug.Log("uhm");
                      } else // no other cases i guess
                      {
-                         AuthResult authResult = task.Result;
+                        AuthResult authResult = task.Result;
 
                         // gets uid
-                        UID = authResult.User.UserId;
+                        UserManager.Instance.UID = authResult.User.UserId;
 
                         // enable other part of user setup (set username)
                         UIManager.Instance.SwitchScreens(2);
@@ -153,14 +152,15 @@ public class AccountSetUp : MonoBehaviour
             // p sure theres a nicer way i can write this using {() ? : } but should work? 
             string month = (monthIdx + 1).ToString();
             if (month.Length == 1) { month = "0" + month;}
-
+            if (day.Length == 1) { day = "0" + day;}
+            Debug.Log(String.Concat(year, month, day));
             UserManager.Instance.dateOfBirth = DateTime.ParseExact(String.Concat(year, month, day), "yyyyMMdd", CultureInfo.InvariantCulture);
-            
             
             DetermineZodiac();
             UserManager.Instance.user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
+            UserManager.Instance.user.customRings = new System.Collections.Generic.Dictionary<int, int>();
 
-            DatabaseReadWrite.Instance.WriteUser(UID);
+            DatabaseReadWrite.Instance.WriteUser(UserManager.Instance.UID);
             UIManager.Instance.SwitchScreens(4);
         }     
     }

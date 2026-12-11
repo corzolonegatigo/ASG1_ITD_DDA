@@ -16,7 +16,9 @@ public class UIManager : MonoBehaviour
     public GameObject homePanel;
     public GameObject zodiacRecPanel;
     public GameObject UIDec;
+    public GameObject ProfilePanel;
     public CanvasGroup PwResetPopup;
+    public GameObject ShopScreen;
 
     private GameObject[] screens;
     public void SwitchScreens(int idx) // not the most intuitive, but -1 (oor) to turn of all
@@ -91,7 +93,7 @@ public class UIManager : MonoBehaviour
         DontDestroyOnLoad(gameObject); // persists across scenes
 
         // set up screens arr
-        screens = new GameObject[] {signupPanel, loginPanel, usernameSetupPanel, dobSetupPanel, homePanel, zodiacRecPanel };
+        screens = new GameObject[] {signupPanel, loginPanel, usernameSetupPanel, dobSetupPanel, homePanel, zodiacRecPanel, ProfilePanel, ShopScreen };
         
     }
     void Start()

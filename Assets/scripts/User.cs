@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Inputs;
 
@@ -9,7 +10,7 @@ public class User
     public string email;
     public DateTime birthday;
     public string zodiac;
-    public UnityEngine.Object[] customRings;
+    public Dictionary<int, int> customRings;
 
     public User(string usernameIn, string emailIn, DateTime dobDate, string zodiacIn)
     {
