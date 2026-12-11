@@ -23,7 +23,9 @@ public class ShopItem : MonoBehaviour
     public string description;
     public float price;
     public itemType type;
+    public TMP_Text descriptionItem;
     public GameObject uiDisplay;
+    public Button cartButton;
     public int itemID;
 
     public Button cartButton;
@@ -52,13 +54,15 @@ public class ShopItem : MonoBehaviour
     private void OnEnable()
     {
         grabInteractable.selectEntered.AddListener(openUI);
+        if (cartButton != null) {cartButton.onClick.AddListener(AddToCart);}
+        
     }
 
     private void OnDisable()
     {
         grabInteractable.selectEntered.AddListener(openUI);
+        cartButton.onClick.RemoveListener(AddToCart);
     }
-
     private void Update()
     {
         setUpUI();
@@ -73,7 +77,6 @@ public class ShopItem : MonoBehaviour
     public void setUpUI()
     {
         uiDisplay.transform.LookAt(Camera.main.transform.position);
-        
         if(descriptionItem != null)
         {
             descriptionItem.text = description;
