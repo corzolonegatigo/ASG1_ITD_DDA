@@ -1,4 +1,5 @@
 using System;
+using Firebase;
 using Firebase.Auth;
 using Firebase.Database;
 using TMPro;
@@ -12,13 +13,14 @@ public class UserManager : MonoBehaviour
     public User user;
     public FirebaseUser mUser;
 
+    private string _username;
     public string username
     {
-        get => username;
+        get => _username;
         set
         {
-            if (username == value) return;
-            username = value;
+            if (_username == value) return;
+            _username = value;
             Set_Greeting();
 
         }
@@ -30,13 +32,18 @@ public class UserManager : MonoBehaviour
 
     // home page greeting text
     [SerializeField]
-    private TMP_Text NameText;
+    private TMP_Text NameTextHome;
+
+    // profile usrname
+    [SerializeField]
+    private TMP_Text UsernameTextProfile;
 
     // db ref
-    public DatabaseReference databaseRef = FirebaseDatabase.DefaultInstance.RootReference;
+    public DatabaseReference databaseRef;
 
     public void setErrorMessage (AuthError errorCode, TMP_Text errorTxtbox) // firebase errors or stuff not caught by ValidateSignIn (which are still firebase errors mind)
     {
+        Debug.Log(errorCode);
          switch (errorCode)
         {
             case AuthError.MissingEmail:
@@ -62,11 +69,11 @@ public class UserManager : MonoBehaviour
     }
     public void Set_Greeting()
     {
-        NameText.text = username;
+        NameTextHome.text = $"Hello, {username}";
+        UsernameTextProfile.text = username;
     }
 
-    // from docs https://firebase.google.com/docs/auth/unity/manage-users
-    void AuthStateChanged(object sender, System.EventArgs eventArgs)
+    void SetScreenBaseOnLoginState()
     {
         if (FirebaseAuth.DefaultInstance.CurrentUser != mUser)
         {
@@ -85,6 +92,12 @@ public class UserManager : MonoBehaviour
         }
     }
 
+    // from docs https://firebase.google.com/docs/auth/unity/manage-users
+    void AuthStateChanged(object sender, System.EventArgs eventArgs)
+    {
+        SetScreenBaseOnLoginState();
+    }
+
     
     void Awake()
     {
@@ -98,8 +111,12 @@ public class UserManager : MonoBehaviour
     }
     void Start()
     {
+        databaseRef = FirebaseDatabase.DefaultInstance.RootReference;
         FirebaseAuth.DefaultInstance.StateChanged += AuthStateChanged;
         AuthStateChanged(this, null);
+
+        SetScreenBaseOnLoginState();
+        FirebaseApp.CheckAndFixDependenciesAsync();
     }
 
 }

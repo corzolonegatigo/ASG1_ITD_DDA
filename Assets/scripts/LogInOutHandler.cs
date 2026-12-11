@@ -1,3 +1,5 @@
+using System;
+using System.Threading.Tasks;
 using Firebase;
 using Firebase.Auth;
 using Firebase.Extensions;
@@ -33,17 +35,17 @@ public class LogInOutHandler : MonoBehaviour
         return true;
     }
 
-    public void LogIn()
+    public async void LogIn()
     {
         string email = emailField.text;
         string password = passwordField.text;
 
         if (ValidateSignIn(email, password))
         {
-            FirebaseAuth
+            await FirebaseAuth
                 .DefaultInstance
                 .SignInWithEmailAndPasswordAsync(email, password)
-                .ContinueWithOnMainThread(task =>
+                .ContinueWithOnMainThread(async task =>
                 {
                     if (task.IsCanceled)
                     {
@@ -54,14 +56,18 @@ public class LogInOutHandler : MonoBehaviour
                         FirebaseException firebaseException = task.Exception.GetBaseException() as FirebaseException;
                         AuthError errorCode = (AuthError)firebaseException.ErrorCode;
                         UserManager.Instance.setErrorMessage(errorCode, error_msg);
+                        Debug.LogError(firebaseException.ToString());   // full text incl. inner exceptions
+                        var fe = firebaseException.GetBaseException() as Firebase.FirebaseException;
+                        if (fe != null) Debug.LogError($"code={fe.ErrorCode} ({(AuthError)fe.ErrorCode}) msg={fe.Message}");
 
                     } else
                     {
                         AuthResult authResult = task.Result;
 
                         // get uid
+                        // needs to be written like this so we only switch if there is user data.
                         string UID = authResult.User.UserId;
-                        DatabaseReadWrite.Instance.GetUserDat(UID);
+                        await DatabaseReadWrite.Instance.GetUserDat(UID);
 
                         // could make the function an async bool, but i can also check if some variables are filled;
                         // edge case were user is authenticated, but no user dat exists (which is a case that shouldnt exist, but yea could happen lol)
@@ -79,7 +85,9 @@ public class LogInOutHandler : MonoBehaviour
                         passwordField.text = "";
 
                     }
-                });
+                })
+                .Unwrap(); // way the code is written nests a task in a task, await only waits for the outer task, using unwrap makes it wait for the entire thing to complete
+                
         }
     }
 
@@ -118,7 +126,8 @@ public class LogInOutHandler : MonoBehaviour
     public void LogOut()
     {
         FirebaseAuth.DefaultInstance.SignOut();
-        UIManager.Instance.SwitchScreens(0);
+        //UIManager.Instance.SwitchScreens(0);
+        UserManager.Instance.user = null;
     }
     void Start()
     {

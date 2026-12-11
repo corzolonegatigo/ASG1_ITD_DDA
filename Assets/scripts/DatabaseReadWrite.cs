@@ -62,9 +62,9 @@ public class DatabaseReadWrite : MonoBehaviour
 
     }
 
-    public void GetUserDat(string UID) // assume have ui, else probably use username?
+    public async Task GetUserDat(string UID) // assume have ui, else probably use username?
     {
-        UserManager.Instance.databaseRef
+        await UserManager.Instance.databaseRef
             .Child("users")
             .Child(UID)
             .GetValueAsync()
@@ -73,12 +73,14 @@ public class DatabaseReadWrite : MonoBehaviour
                 if (task.IsFaulted)
                 {
                     UnityEngine.Debug.Log("get user dat fail");
+                    return;
 
                 } else if (task.IsCanceled)
                 {
                     UnityEngine.Debug.Log("get user dat cancel");
+                    return;
   
-                }  // no other error cases
+                } else // no other error cases
                 {
                     string userDatRaw = task.Result.GetRawJsonValue();
                     User userLow = JsonUtility.FromJson<User>(userDatRaw); // local var within func 
@@ -89,8 +91,9 @@ public class DatabaseReadWrite : MonoBehaviour
                     UserManager.Instance.email = userLow.email;
                     UserManager.Instance.zodiac = userLow.zodiac;
                     UserManager.Instance.dateOfBirth = userLow.birthday;
+                    UserManager.Instance.customRings = userLow.customRings;
+                    return;
 
-                    UserManager.Instance.user = userLow;
 
                 }
             });

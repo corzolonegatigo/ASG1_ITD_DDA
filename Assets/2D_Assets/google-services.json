@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "33565352704",
+    "firebase_url": "https://asg1-dda-e36de-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "asg1-dda-e36de",
+    "storage_bucket": "asg1-dda-e36de.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:33565352704:android:510d61c35e6efb380b89e5",
+        "android_client_info": {
+          "package_name": "com.unity.com.urp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-61DKNKSnv3-IJ7DKZmnT2oHPAZOHzYs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

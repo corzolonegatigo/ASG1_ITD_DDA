@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using Firebase.Auth;
 using UnityEngine;
 
 public class UIManager : MonoBehaviour
@@ -46,6 +48,8 @@ public class UIManager : MonoBehaviour
                 UIDec.SetActive(true);
             }
         }
+
+        Debug.Log($"switching to screen {idx}");
     }
 
     // wrap a ienumerator using coroutine to create an animated popup. popup is uninteractible
@@ -88,7 +92,16 @@ public class UIManager : MonoBehaviour
 
         // set up screens arr
         screens = new GameObject[] {signupPanel, loginPanel, usernameSetupPanel, dobSetupPanel, homePanel, zodiacRecPanel };
-        SwitchScreens(0);
+        
     }
-    
+    void Start()
+    {
+        SwitchScreens(0);
+        if (FirebaseAuth.DefaultInstance.CurrentUser != null)
+        {
+            Debug.Log("signbned in");
+            Debug.Log(UserManager.Instance.mUser);
+        }
+    }
+
 }
