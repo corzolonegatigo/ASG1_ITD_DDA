@@ -61,6 +61,7 @@ public class ARUIManager : MonoBehaviour
 
     public void OpenUi()
     {
+        Debug.Log("whoa");
         if(selectedObject != null)
         {
             arUiCard.SetActive(true);

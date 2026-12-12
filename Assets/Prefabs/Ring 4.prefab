@@ -212,7 +212,7 @@ PrefabInstance:
       addedObject: {fileID: 5059602962005733946}
     - targetCorrespondingSourceObject: {fileID: 7784342881662376316, guid: 8ae99c55d89c449b4be74f60dc81e02b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 870669801387002485}
+      addedObject: {fileID: 3183040455141749653}
     - targetCorrespondingSourceObject: {fileID: 7784342881662376316, guid: 8ae99c55d89c449b4be74f60dc81e02b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5915442996775057850}
@@ -321,16 +321,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67a10b4ddc6b6fc43af63cbcb682d524, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopItem
-  name: Gold Body
-  description: Gold
-  price: 100
+  name: Tourmaline Ring
+  description: "Chromelle Bi colour Tourmaline Ring. Two colours. One captivating
+    expression. A captivating interplay of colour, the Chromelle Bi colour Tourmaline
+    Ring celebrates the many facets of the modern woman \u2013 confident, expressive
+    and effortlessly elegant. Its natural transition of hues, beautifully framed
+    by the brilliance of diamonds, makes every glance a little different and every
+    statement uniquely yours."
+  price: 5473
   type: 2
-  uiDisplay: {fileID: 5261275912611411955}
-  itemID: 32
+  descriptionItem: {fileID: 1463186684112772475}
+  uiDisplay: {fileID: 1337406004984302336}
   cartButton: {fileID: 0}
-  descriptionItem: {fileID: 0}
-  pair: {fileID: 5261275912611411955}
-  itemImage: {fileID: 21300016, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
+  itemID: 32
+  saveButton: {fileID: 0}
+  pair: {fileID: 0}
+  itemImage: {fileID: -3254741360546913959, guid: d1fcbe019dfebb348bed698107c986df, type: 3}
 --- !u!114 &6306353080469860309 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3814171574274837042, guid: 8ae99c55d89c449b4be74f60dc81e02b, type: 3}
@@ -357,6 +363,38 @@ PrefabInstance:
     - target: {fileID: 2826429970039797281, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4762239851910345287, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.161
+      objectReference: {fileID: 0}
+    - target: {fileID: 6993407133299525842, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6993407133299525842, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: -8099502919293144737}
+    - target: {fileID: 6993407133299525842, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1337406004984302336}
+    - target: {fileID: 6993407133299525842, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ExpandUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 6993407133299525842, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 6993407133299525842, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6993407133299525842, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7075027566853999527, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
       propertyPath: m_Pivot.x
@@ -438,19 +476,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7659721361205820956, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.615
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
---- !u!224 &870669801387002485 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7075027566853999527, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+--- !u!1 &1337406004984302336 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8986328500875594450, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
   m_PrefabInstance: {fileID: 7942856073419473362}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &5261275912611411955 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2826429970039797281, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+--- !u!114 &1463186684112772475 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8823951406112660649, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+  m_PrefabInstance: {fileID: 7942856073419473362}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!4 &3183040455141749653 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4762239851910345287, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
   m_PrefabInstance: {fileID: 7942856073419473362}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9106615660416185444

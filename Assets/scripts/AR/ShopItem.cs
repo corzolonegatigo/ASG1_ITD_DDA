@@ -6,6 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Samples.ARStarterAssets;
 using UnityEngine.UI;
+using JetBrains.Annotations;
 
 public class ShopItem : MonoBehaviour
 {
@@ -28,10 +29,8 @@ public class ShopItem : MonoBehaviour
     public Button cartButton;
     public int itemID;
 
-    public Button cartButton;
     public Button saveButton;
 
-    public TMP_Text descriptionItem;
 
     //For custom item (Save the pair)
     public GameObject pair;
@@ -54,8 +53,17 @@ public class ShopItem : MonoBehaviour
     private void OnEnable()
     {
         grabInteractable.selectEntered.AddListener(openUI);
-        if (cartButton != null) {cartButton.onClick.AddListener(AddToCart);}
-        
+        if (cartButton != null) 
+        {
+            cartButton.onClick.AddListener(AddToCart);
+        }
+
+        if (saveButton != null)
+        {
+            saveButton.onClick.AddListener(SaveRing);
+        }
+
+        uiDisplay.transform.Find("WorldCanvas").GetComponent<Canvas>().worldCamera = Camera.main;
     }
 
     private void OnDisable()
@@ -79,7 +87,7 @@ public class ShopItem : MonoBehaviour
         uiDisplay.transform.LookAt(Camera.main.transform.position);
         if(descriptionItem != null)
         {
-            descriptionItem.text = description;
+            descriptionItem.text = name;
         }
         
     }
@@ -142,6 +150,7 @@ public class ShopItem : MonoBehaviour
 
     public void ExpandUI()
     {
+        Debug.Log("im gonna say whoa");
         ARUIManager.Instance.OpenUi();
     }
 

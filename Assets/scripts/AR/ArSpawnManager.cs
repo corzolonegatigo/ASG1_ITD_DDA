@@ -56,6 +56,8 @@ public class ArSpawnManager : MonoBehaviour
 
     public bool shopView = false;
 
+    public bool imageView = false;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -84,7 +86,7 @@ public class ArSpawnManager : MonoBehaviour
         // Wait a frame after the Spawn Object input is triggered to actually cast against AR planes and spawn
         // in order to ensure the touchscreen gestures have finished processing to allow the ray pose driver
         // to update the pose based on the touch position of the gestures.
-        if (attemptSpawn)
+        if (attemptSpawn && !imageView)
         {
             attemptSpawn = false;
 
