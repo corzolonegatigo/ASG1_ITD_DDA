@@ -14,7 +14,8 @@ public class ImageTrackManager : MonoBehaviour
 
     private Dictionary<string, int> prefabIndex = new Dictionary<string, int>()
     {
-        {"Test", 0}
+        {"TourmalineRing", 0},
+        {"DiamondRing", 1}
     };
 
     private Dictionary<TrackableId, GameObject> spawnedPrefabs = new Dictionary<TrackableId, GameObject>();
@@ -64,7 +65,7 @@ public class ImageTrackManager : MonoBehaviour
             }
             else if (trackedImage.trackingState == TrackingState.Tracking)
             {
-                if (!spawnedPrefabs.ContainsKey(trackedImage.trackableId))
+                if (!spawnedPrefabs.ContainsKey(trackedImage.trackableId) && prefabIndex[trackedImage.referenceImage.name] != null)
                 {
                     Debug.Log(trackedImage.gameObject.name + " is being tracked.");
 

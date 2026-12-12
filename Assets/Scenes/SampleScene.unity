@@ -2000,7 +2000,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2512387470528047737, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
   m_PrefabInstance: {fileID: 331264285}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1813727841}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1760703bbd54c04488a8d10600262ab, type: 3}
@@ -4416,9 +4416,18 @@ PrefabInstance:
       insertIndex: 0
       addedObject: {fileID: 436358034}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2512387470528047719, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1813727844}
+    - targetCorrespondingSourceObject: {fileID: 2512387470528047719, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1813727843}
     - targetCorrespondingSourceObject: {fileID: 2512387469002778309, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1195066517}
+    - targetCorrespondingSourceObject: {fileID: 2512387469002778309, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
 --- !u!114 &331264286 stripped
 MonoBehaviour:
@@ -5509,10 +5518,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArSpawnManager
   ringObjects:
-  - {fileID: 3555902977704940904, guid: 7fc84a20ace19d84a9ca70cb0d089020, type: 3}
-  - {fileID: 3555902977704940904, guid: c81b92f59ba490e49a9a8d4fbaca1b05, type: 3}
+  - {fileID: 239880890957515335, guid: 9a9c0bf480049404e8dfabcce3fad666, type: 3}
+  - {fileID: 239880890957515335, guid: d4b72583b4438d947b2396bd3eff726b, type: 3}
   gemObjects:
-  - {fileID: 8986328500875594450, guid: 9ef98e7f7055f3d43a5319f4ff2df41d, type: 3}
+  - {fileID: 7658538426724208419, guid: 9ef98e7f7055f3d43a5319f4ff2df41d, type: 3}
   - {fileID: 8986328500875594450, guid: 7de9bdd675d15ed4eae18db0f0fe8cdb, type: 3}
   spawnedObject: {fileID: 0}
   itemToShowID: 0
@@ -22371,6 +22380,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813661710}
   m_CullTransparentMesh: 1
+--- !u!1 &1813727841 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2512387470528047719, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
+  m_PrefabInstance: {fileID: 331264285}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1813727843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813727841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dea56a9eaadd1c439095de4f9a371cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARTrackedImageManager
+  <trackablesChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SerializedLibrary: {fileID: 11400000, guid: 08d6ba3411017674289da5fc53ac6115, type: 2}
+  m_MaxNumberOfMovingImages: 0
+  m_TrackedImagePrefab: {fileID: 0}
+--- !u!114 &1813727844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813727841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3d92880d5e07344a7bdfc36ddd09bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImageTrackManager
+  trackedImageManager: {fileID: 1813727843}
+  placeablePrefabs:
+  - {fileID: 3555902977704940904, guid: 411798834c367dc4aabf0c91be61f0eb, type: 3}
+  - {fileID: 3555902977704940904, guid: 386ab46d00e2d0c45b102b8b3c28b195, type: 3}
 --- !u!1 &1819170604
 GameObject:
   m_ObjectHideFlags: 0

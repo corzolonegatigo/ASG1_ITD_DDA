@@ -67,6 +67,7 @@ public class ARUIManager : MonoBehaviour
             arUiCard.SetActive(true);
             selectedObject.GetComponent<ShopItem>().closeUI();
 
+            itemName.text = selectedObject.GetComponent<ShopItem>().name;
             itemDescription.text = selectedObject.GetComponent<ShopItem>().description;
         }
     }

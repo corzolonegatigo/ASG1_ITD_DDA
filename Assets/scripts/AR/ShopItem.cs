@@ -69,7 +69,11 @@ public class ShopItem : MonoBehaviour
     private void OnDisable()
     {
         grabInteractable.selectEntered.AddListener(openUI);
-        cartButton.onClick.RemoveListener(AddToCart);
+
+        if (cartButton != null)
+        {
+            cartButton.onClick.RemoveListener(AddToCart);
+        }
     }
     private void Update()
     {
