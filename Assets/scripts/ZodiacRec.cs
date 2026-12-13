@@ -6,13 +6,12 @@ public class ZodiacRec
 {
     public string name;
     public string desc;
-    public string img_name;
 
-    public ZodiacRec(string nameIn, string descIn, string imgIn, string zodiacIn)
+
+    public ZodiacRec(string nameIn, string descIn)
     {
         name = nameIn;
         desc = descIn;
-        img_name = imgIn;
 
     }
 

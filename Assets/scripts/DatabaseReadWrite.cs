@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using Firebase.Database;
@@ -12,6 +13,7 @@ using UnityEditor.ShaderGraph.Serialization;
 using UnityEngine;
 using UnityEngine.Experimental.AI;
 using UnityEngine.Rendering;
+using UnityEngine.XR.Interaction.Toolkit.Inputs;
 
 
 // db struct (subj to change depending on how pricing is determined (if it is even determined))
@@ -23,9 +25,7 @@ using UnityEngine.Rendering;
                 zodiac: 
                 {
                     name: 
-                    price: 
                     desc:
-                    img_path:
                 }
             },
         stone_sales: 
@@ -48,6 +48,8 @@ public class DatabaseReadWrite : MonoBehaviour
 
     public string[] zodiacs = {"Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"};
     
+
+    // def a better way to do this exists but yeah
     public class UserDataFirebaseFriendly
     {
         public string username;
@@ -67,6 +69,25 @@ public class DatabaseReadWrite : MonoBehaviour
             ringItem2 = ring2In;
         }
     };
+
+    public class JewelFirebaseFriendly
+    {
+        public int purchase_amount;
+        public float price;
+        public int[] zodiacbuys;
+        public List<string> pairedItem;
+        public List<int> pairedCount;
+
+        public JewelFirebaseFriendly(int purchaseIn, float priceIn, int[] zodiacbuyin, List<string> pairedIn, List<int> pairCount)
+        {
+            purchase_amount = purchaseIn;
+            price = priceIn;
+            zodiacbuys = zodiacbuyin;
+            pairedItem = pairedIn;
+            pairedCount = pairCount;
+
+        }
+    }
 
     public User ConvertUserFromFirebaseToUnity(UserDataFirebaseFriendly userIn)
     {
@@ -106,7 +127,8 @@ public class DatabaseReadWrite : MonoBehaviour
         Debug.Log(UID);
         
         // json conversion
-        string userJSON = JsonUtility.ToJson(UserManager.Instance.user);
+        UserDataFirebaseFriendly userOut = ConvertUserToFirebaseFromUnity(UserManager.Instance.user);
+        string userJSON = JsonUtility.ToJson(userOut);
         
 
         UnityEngine.Debug.Log(userJSON);
@@ -156,10 +178,14 @@ public class DatabaseReadWrite : MonoBehaviour
                 } else // no other error cases
                 {
                     string userDatRaw = task.Result.GetRawJsonValue();
-                    UnityEngine.Debug.Log("running get dat");
-                    UnityEngine.Debug.Log(userDatRaw);
-                    User userLow = JsonUtility.FromJson<User>(userDatRaw); // local var within func 
+                    Debug.Log("running get dat");
+                    Debug.Log(userDatRaw);
 
+                    if (userDatRaw == null) {return;}
+                    UserDataFirebaseFriendly userIn = JsonUtility.FromJson<UserDataFirebaseFriendly>(userDatRaw); // local var within func 
+                    
+                    Debug.Log(userIn.username);
+                    User userLow = ConvertUserFromFirebaseToUnity(userIn);
                     // reassign local user dat
                     UserManager.Instance.user = userLow;
                     UserManager.Instance.username = userLow.username;
@@ -184,7 +210,7 @@ public class DatabaseReadWrite : MonoBehaviour
     public async Task<ZodiacRec> GetZodiacRec()
     {
         return await UserManager.Instance.databaseRef
-            .Child("zodiac_suggestion")
+            .Child("zodiac_suggestions")
             .Child(UserManager.Instance.zodiac)
             .GetValueAsync()
             .ContinueWithOnMainThread( task =>
@@ -201,15 +227,20 @@ public class DatabaseReadWrite : MonoBehaviour
   
                 } else // no other error cases
                 {
+                    Debug.Log("get user rec success");
                     string zodiacRecRaw = task.Result.GetRawJsonValue();
                     ZodiacRec zodiacRec = JsonUtility.FromJson<ZodiacRec>(zodiacRecRaw); // no idea if the pulled data is already formatted properly
+                    Debug.Log(zodiacRec);
                     return zodiacRec;
                 }
             });
 
     }
 
-
+    public async void TestTrackStats(string test)
+    {
+        TrackPurchaseStatistics(test, "silver ring", 500.0f);
+    }
     // track popularity of certain jewels
     public async void TrackPurchaseStatistics(string name, string itemPair, float price)
     {
@@ -227,19 +258,30 @@ public class DatabaseReadWrite : MonoBehaviour
 
 
         Jewel jewel;
+        Debug.Log(snapshot);
         // run two seperate funcs depending on if data already exists or not
-        if (snapshot != null)
+        if (snapshot.Value == null)
         {
-            jewel = new Jewel(1, price, DateTime.UtcNow);
+            Debug.Log("hieel1");
+            jewel = new Jewel(1, price);
             jewel.zodiacbuys = new int[12];
-            jewel.pairings = new Dictionary<string, int> {};
+            jewel.pairings = new Dictionary<string, int>();
 
             
         } else
         {
+            Debug.Log("hieel");
             string jewelRaw = snapshot.GetRawJsonValue();
-            jewel = JsonUtility.FromJson<Jewel>(jewelRaw);
-            jewel.last_purchase_time = DateTime.UtcNow;
+            JewelFirebaseFriendly jewelFirebase = JsonUtility.FromJson<JewelFirebaseFriendly>(jewelRaw);
+            jewel = new Jewel(jewelFirebase.purchase_amount, jewelFirebase.price);
+            jewel.zodiacbuys = jewelFirebase.zodiacbuys;
+
+            jewel.pairings = new Dictionary<string, int>();
+            for (int i = 0; i < jewelFirebase.pairedItem.Count; i++)
+            {
+                jewel.pairings[jewelFirebase.pairedItem[i]] = jewelFirebase.pairedCount[i];
+            }
+
             jewel.purchase_amount++;
         }
 
@@ -251,6 +293,7 @@ public class DatabaseReadWrite : MonoBehaviour
                 jewel.zodiacbuys[i]++;
             } 
         }
+        Debug.Log(jewel.pairings);
 
         if (jewel.pairings.ContainsKey(itemPair))
         {
@@ -260,15 +303,27 @@ public class DatabaseReadWrite : MonoBehaviour
             jewel.pairings.Add(itemPair, 1);
         }
 
+        List<string> pair1 = new List<string>();
+        List<int> count = new List<int>();
+
+        foreach (var pair in jewel.pairings)
+        {
+            pair1.Add(pair.Key);
+            count.Add(pair.Value);
+        }
+
+        JewelFirebaseFriendly jewelOUT = new JewelFirebaseFriendly(jewel.purchase_amount, jewel.price, jewel.zodiacbuys, pair1, count);
         // write to db
         // convert to json first
-        string jewelJSON = JsonUtility.ToJson(jewel);
+        string jewelJSON = JsonUtility.ToJson(jewelOUT);
 
         // write
         await UserManager.Instance.databaseRef
             .Child("stone_sales")
             .Child(name)
             .SetRawJsonValueAsync(jewelJSON);
+
+        
     }
 
     void Awake()

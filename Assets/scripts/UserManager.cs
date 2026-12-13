@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Transactions;
 using Firebase;
 using Firebase.Auth;
 using Firebase.Database;
@@ -29,7 +30,18 @@ public class UserManager : MonoBehaviour
     }
     public string email;
     public DateTime dateOfBirth;
-    public string zodiac;
+
+    private string _zodiac;
+    public string zodiac
+    {
+        get => _zodiac;
+        set
+        {
+            if (_zodiac == value) return;
+            _zodiac = value;
+            Set_Profile();
+        }
+    }
     public string UID;
     public Dictionary<int, int> customRings;
 
@@ -40,6 +52,11 @@ public class UserManager : MonoBehaviour
     // profile usrname
     [SerializeField]
     private TMP_Text UsernameTextProfile;
+
+    [SerializeField]
+    private TMP_Text profile_desc;
+
+    private bool start;
 
     // db ref
     public DatabaseReference databaseRef;
@@ -74,6 +91,11 @@ public class UserManager : MonoBehaviour
     {
         NameTextHome.text = $"Hello, {username}";
         UsernameTextProfile.text = username;
+    }
+
+    public void Set_Profile()
+    {
+        profile_desc.text = $"Zodiac: {zodiac}";
     }
 
     async void SetScreenBaseOnLoginState(bool start=false)
@@ -119,6 +141,8 @@ public class UserManager : MonoBehaviour
 
                         Debug.Log("User deleted successfully.");
                     }); 
+
+                    start = false;
                 }
                 
                 
@@ -145,6 +169,8 @@ public class UserManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject); // persists across scenes
+
+        start = true;
     }
     void Start()
     {
@@ -152,7 +178,7 @@ public class UserManager : MonoBehaviour
         FirebaseAuth.DefaultInstance.StateChanged += AuthStateChanged;
         AuthStateChanged(this, null);
 
-        SetScreenBaseOnLoginState();
+        
         FirebaseApp.CheckAndFixDependenciesAsync();
 
         Debug.Log(user);
