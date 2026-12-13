@@ -8,8 +8,6 @@ using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
-using UnityEditor;
-using UnityEditor.Search;
 using UnityEngine.UI;
 
 public class ArSpawnManager : MonoBehaviour
