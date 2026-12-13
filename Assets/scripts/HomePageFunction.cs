@@ -13,8 +13,6 @@ public class HomePageFunction : MonoBehaviour
     [SerializeField]
     private TMP_Text reccoDesc;
     [SerializeField]
-    private Image reccoIMG;
-    [SerializeField]
     private TMP_Text reccoZodiac;
 
     private bool showed_zodiac;
@@ -37,7 +35,6 @@ public class HomePageFunction : MonoBehaviour
         {
             reccoTitle.text = recData.name;
             reccoDesc.text = recData.desc;
-            reccoIMG.sprite = Resources.Load<Sprite>($"{recData.img_name}");
             reccoZodiac.text = $"In 2026, those born in the year of the {UserManager.Instance.zodiac} should buy...";
             UIManager.Instance.SwitchScreens(5);
         }
@@ -59,4 +56,6 @@ public class HomePageFunction : MonoBehaviour
     {
         showed_zodiac = false;
     }
+
+
 }
