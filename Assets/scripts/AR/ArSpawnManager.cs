@@ -58,6 +58,8 @@ public class ArSpawnManager : MonoBehaviour
 
     public bool imageView = false;
 
+    public Button listener;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -223,17 +225,29 @@ public class ArSpawnManager : MonoBehaviour
 
     public void EnterShopView()
     {
-        Button listener = GameObject.Find("AddToCartShop").GetComponent<Button>();
+
+        listener = GameObject.Find("AddToCartShop").GetComponent<Button>();
         listener.onClick.AddListener(prefabDatabase[itemToShowID].gameObject.GetComponent<ShopItem>().AddToCart);
     }
 
     public void CloseShopView()
     {
+        shopView = false;
+
         Destroy(shopSpawn);
         shopSpawn = null;
         shopViewSpawnCount = 0;
 
-        Button listener = GameObject.Find("AddToCartShop").GetComponent<Button>();
         listener.onClick.RemoveAllListeners();
+    }
+
+    public void EnterImageView()
+    {
+        imageView = true;
+    }
+
+    public void ExitImageView()
+    {
+        imageView = false;
     }
 }

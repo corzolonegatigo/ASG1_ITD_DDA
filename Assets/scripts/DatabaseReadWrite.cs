@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Threading.Tasks;
 using Firebase.Database;
 using Firebase.Extensions;
@@ -50,6 +49,7 @@ public class DatabaseReadWrite : MonoBehaviour
     public void WriteUser(string UID) 
     {
         UnityEngine.Debug.Log("hi");
+        Debug.Log(UID);
         
         // json conversion
         string userJSON = JsonUtility.ToJson(UserManager.Instance.user);

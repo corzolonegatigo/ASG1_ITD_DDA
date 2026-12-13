@@ -53,7 +53,7 @@ public class ImageTrackManager : MonoBehaviour
 
     void UpdateImage(ARTrackedImage trackedImage)
     {
-        if (trackedImage != null)
+        if (trackedImage != null && ArSpawnManager.Instance.imageView == true)
         {
             if (trackedImage.trackingState == TrackingState.Limited || trackedImage.trackingState == TrackingState.None)
             {

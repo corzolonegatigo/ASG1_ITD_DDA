@@ -177,6 +177,7 @@ public class ShopItem : MonoBehaviour
                         if (interactor is XRSocketInteractor)
                         {
                             //Adds ring + gem as a whole
+                            Debug.Log(UserManager.Instance.user.customRings);
                             UserManager.Instance.user.customRings.Add(itemID, interactor.transform.gameObject.GetComponent<ShopItem>().itemID);
                         }
                     }

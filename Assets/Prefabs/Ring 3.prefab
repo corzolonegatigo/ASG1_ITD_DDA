@@ -260,6 +260,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ring 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5923104921834008719, guid: 8ae99c55d89c449b4be74f60dc81e02b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6409403419139563947, guid: 8ae99c55d89c449b4be74f60dc81e02b, type: 3}
       propertyPath: m_InteractableSource
       value: 
@@ -578,6 +582,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7075027566853999527, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8986328500875594450, guid: 4a8aef2d2818e8f4ba85a35c2176fdf6, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -95,6 +95,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4854689496775061061, guid: ed0dbfce001720b4787915aeb5f53f56, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6838464197038189637, guid: ed0dbfce001720b4787915aeb5f53f56, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 6
