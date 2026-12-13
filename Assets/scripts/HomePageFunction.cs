@@ -50,6 +50,11 @@ public class HomePageFunction : MonoBehaviour
         showed_zodiac = true;
     }
 
+    public void retog_show_zodiac()
+    {
+        showed_zodiac = false;
+    }
+
     void Awake()
     {
         showed_zodiac = false;

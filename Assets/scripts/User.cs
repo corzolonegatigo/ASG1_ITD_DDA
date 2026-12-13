@@ -18,6 +18,9 @@ public class User
         email = emailIn;
         birthday = dobDate;
         zodiac = zodiacIn;
+        customRings = new Dictionary<int, int>();
+
+        Debug.Log(customRings);
 
     }
 

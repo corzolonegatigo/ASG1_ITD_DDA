@@ -54,6 +54,8 @@ public class DatabaseReadWrite : MonoBehaviour
         // json conversion
         string userJSON = JsonUtility.ToJson(UserManager.Instance.user);
         UnityEngine.Debug.Log(userJSON);
+        Debug.Log(UserManager.Instance.user.customRings);
+        Debug.Log("got my cheyv");
         UnityEngine.Debug.Log(UID);
         // write to firebase
         UserManager.Instance.databaseRef
@@ -77,8 +79,8 @@ public class DatabaseReadWrite : MonoBehaviour
     public async Task GetUserDat(string UID) // assume have ui, else probably use username?
     {
         if (UID == "") {return;}
-        UnityEngine.Debug.Log(UID);
-        UnityEngine.Debug.Log(UserManager.Instance.databaseRef);
+        Debug.Log(UID);
+        Debug.Log(UserManager.Instance.databaseRef);
         await UserManager.Instance.databaseRef
             .Child("users")
             .Child(UID)

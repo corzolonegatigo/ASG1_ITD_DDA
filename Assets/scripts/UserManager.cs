@@ -76,10 +76,8 @@ public class UserManager : MonoBehaviour
         UsernameTextProfile.text = username;
     }
 
-    async void SetScreenBaseOnLoginState()
+    async void SetScreenBaseOnLoginState(bool start=false)
     {
-
-        
         if (FirebaseAuth.DefaultInstance.CurrentUser != mUser)
         {
             bool signedIn = mUser != FirebaseAuth.DefaultInstance.CurrentUser && FirebaseAuth.DefaultInstance.CurrentUser != null;
@@ -91,9 +89,10 @@ public class UserManager : MonoBehaviour
             } else
             {
                 // signed in
-                
+                Debug.Log("running signed in code");
                 // determine if user dat exists
-                await DatabaseReadWrite.Instance.GetUserDat(UID);
+                Debug.Log(FirebaseAuth.DefaultInstance.CurrentUser.UserId);
+                await DatabaseReadWrite.Instance.GetUserDat(FirebaseAuth.DefaultInstance.CurrentUser.UserId);
                 if (user != null) // for some reason
                 {
                     Debug.Log(user);
@@ -101,23 +100,28 @@ public class UserManager : MonoBehaviour
                     return;
                 }
                 
-                // if no data, force sign them out & delete the account
-                /*
-                FirebaseAuth.DefaultInstance.SignOut();
-                UIManager.Instance.SwitchScreens(0);
-                await FirebaseAuth.DefaultInstance.CurrentUser.DeleteAsync().ContinueWithOnMainThread(task =>
-                {
-                    if (task.IsCanceled) {
-                        Debug.LogError("del was canceled.");
-                        return;
-                    }
-                    if (task.IsFaulted) {
-                        Debug.LogError("del encountered an error: " + task.Exception);
-                        return;
-                    }
 
-                    Debug.Log("User deleted successfully.");
-                });*/
+                // if no data, force sign them out & delete the account
+                if (start)
+                {
+                    FirebaseAuth.DefaultInstance.SignOut();
+                    UIManager.Instance.SwitchScreens(0);
+                    await FirebaseAuth.DefaultInstance.CurrentUser.DeleteAsync().ContinueWithOnMainThread(task =>
+                    {
+                        if (task.IsCanceled) {
+                            Debug.LogError("del was canceled.");
+                            return;
+                        }
+                        if (task.IsFaulted) {
+                            Debug.LogError("del encountered an error: " + task.Exception);
+                            return;
+                        }
+
+                        Debug.Log("User deleted successfully.");
+                    }); 
+                }
+                
+                
                 
             }
             mUser = FirebaseAuth.DefaultInstance.CurrentUser;

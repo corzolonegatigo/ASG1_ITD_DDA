@@ -685,8 +685,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 540, y: -1165.571}
-  m_SizeDelta: {x: 1080, y: 1497.8}
+  m_AnchoredPosition: {x: 540, y: -1216.671}
+  m_SizeDelta: {x: 1080, y: 1600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &55278617
 MonoBehaviour:
@@ -1970,7 +1970,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 324701258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.18679357}
+  m_AnchorMin: {x: 0, y: 0.13066876}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -8422,7 +8422,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -299.3849, y: 0, z: -300.88916, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -14964,7 +14964,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: error msg
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c69632b54d8f1aa4bb0616cb4787931f, type: 2}
   m_sharedMaterial: {fileID: -6197742673796376778, guid: c69632b54d8f1aa4bb0616cb4787931f, type: 2}
@@ -15030,7 +15030,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -239.8406, y: 0, z: -240.46484, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -16408,6 +16408,18 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 4
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 313360944}
+        m_TargetAssemblyTypeName: HomePageFunction, Assembly-CSharp
+        m_MethodName: retog_show_zodiac
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -18302,7 +18314,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 145923676}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.81320643
+  m_Size: 0.86933124
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

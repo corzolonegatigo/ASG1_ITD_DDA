@@ -158,8 +158,8 @@ public class AccountSetUp : MonoBehaviour
             
             DetermineZodiac();
             UserManager.Instance.user = new User(UserManager.Instance.username, UserManager.Instance.email, UserManager.Instance.dateOfBirth, UserManager.Instance.zodiac);
-            UserManager.Instance.user.customRings = new System.Collections.Generic.Dictionary<int, int>();
-
+            Debug.Log(UserManager.Instance.user.customRings);
+        
             DatabaseReadWrite.Instance.WriteUser(UserManager.Instance.UID);
             UIManager.Instance.SwitchScreens(4);
         }     
