@@ -1,36 +1,34 @@
-
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
+using TMPro;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 public class UIRaycastDebug : MonoBehaviour
 {
+    public TMP_Text debugText;
+
     void Update()
     {
-        if (Mouse.current == null) return;
+        if (Touchscreen.current == null)
+            return;
 
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
         {
-            Vector2 mousePos =
-                Mouse.current.position.ReadValue();
-
-            Debug.Log("Mouse Position: " + mousePos);
-
             PointerEventData pointer =
                 new PointerEventData(EventSystem.current);
 
-            pointer.position = mousePos;
+            pointer.position =
+                Touchscreen.current.primaryTouch.position.ReadValue();
 
-            List<RaycastResult> results =
-                new List<RaycastResult>();
+            List<RaycastResult> results = new List<RaycastResult>();
 
             EventSystem.current.RaycastAll(pointer, results);
 
-            foreach (RaycastResult result in results)
-            {
-                Debug.Log("UI Hit: " + result.gameObject.name);
-            }
+            if (results.Count > 0)
+                debugText.text = "UI Hit: " + results[0].gameObject.name;
+            else
+                debugText.text = "UI Hit: NOTHING";
         }
     }
 }

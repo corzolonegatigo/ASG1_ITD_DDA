@@ -16,6 +16,8 @@ public class ArCartManager : MonoBehaviour
 
     public List<GameObject> createdUiItems = new List<GameObject>();
 
+    public TMP_Text price;
+
     public Button pay;
 
     private void Awake()
@@ -33,8 +35,7 @@ public class ArCartManager : MonoBehaviour
     public void OpenCartMenu()
     {
         CloseCartMenu();
-
-        createdUiItems.Clear();
+       
 
         foreach (int i in cart)
         {
@@ -43,7 +44,9 @@ public class ArCartManager : MonoBehaviour
             GameObject createdUI = Instantiate(itemTemplate, scrollObject.transform);
 
             Debug.Log(ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().itemImage);
-            if(ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().itemImage != null)
+
+            totalPrice += ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().price;
+            if (ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().itemImage != null)
             {
                 createdUI.transform.Find("Horizontal Layout/ItemImage").GetComponent<Image>().sprite = ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().itemImage;
             }
@@ -52,10 +55,12 @@ public class ArCartManager : MonoBehaviour
             createdUI.transform.Find("Horizontal Layout/Description/Description").GetComponent<TMP_Text>().text = ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().description;
             createdUI.transform.Find("Horizontal Layout/Price").GetComponent<TMP_Text>().text = "" + ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().price;
             createdUI.transform.Find("Horizontal Layout/Delete").GetComponent<Button>().onClick.AddListener(() => DeleteItem(currentID));
-            createdUI.transform.name = "" + i;
+            createdUI.transform.name = "Total Price: " + i;
 
             createdUiItems.Add(createdUI);
         }
+
+        price.text = "Total Price: " + totalPrice;
     }
 
     public void DeleteItem(int id)
@@ -71,6 +76,8 @@ public class ArCartManager : MonoBehaviour
         {
             Destroy(removeItem);
         }
+
+        createdUiItems.Clear();
     }
 
     public void PayItems()
@@ -93,5 +100,14 @@ public class ArCartManager : MonoBehaviour
         }
 
         cart.Clear();
+
+        PlaySFX();
+    }
+
+    public void PlaySFX()
+    {
+        AudioManager.Instance.sfxSource.clip = AudioManager.Instance.checkoutSound;
+        AudioManager.Instance.sfxSource.time = 0f; // Start at 2 seconds
+        AudioManager.Instance.sfxSource.Play();
     }
 }

@@ -64,6 +64,11 @@ public class ShopItem : MonoBehaviour
         }
 
         uiDisplay.transform.Find("WorldCanvas").GetComponent<Canvas>().worldCamera = Camera.main;
+
+        if(type == itemType.customRing)
+        {
+            socketInteractor.selectEntered.AddListener(PlaySFX);
+        }
     }
 
     private void OnDisable()
@@ -73,6 +78,11 @@ public class ShopItem : MonoBehaviour
         if (cartButton != null)
         {
             cartButton.onClick.RemoveListener(AddToCart);
+        }
+
+        if (type == itemType.customRing)
+        {
+            socketInteractor.selectEntered.RemoveListener(PlaySFX);
         }
     }
     private void Update()
@@ -186,6 +196,13 @@ public class ShopItem : MonoBehaviour
         }
 
         DatabaseReadWrite.Instance.WriteUser(UserManager.Instance.UID);
+    }
+
+    public void PlaySFX(SelectEnterEventArgs args)
+    {
+        AudioManager.Instance.sfxSource.clip = AudioManager.Instance.socketSound;
+        AudioManager.Instance.sfxSource.time = 1f; // Start at 2 seconds
+        AudioManager.Instance.sfxSource.Play();
     }
         
 }
