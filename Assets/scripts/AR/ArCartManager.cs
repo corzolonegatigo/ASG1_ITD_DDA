@@ -53,14 +53,14 @@ public class ArCartManager : MonoBehaviour
 
             createdUI.transform.Find("Horizontal Layout/Description/Name").GetComponent<TMP_Text>().text = ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().name;
             createdUI.transform.Find("Horizontal Layout/Description/Description").GetComponent<TMP_Text>().text = ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().description;
-            createdUI.transform.Find("Horizontal Layout/Price").GetComponent<TMP_Text>().text = "" + ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().price;
+            createdUI.transform.Find("Horizontal Layout/Price").GetComponent<TMP_Text>().text = "$" + ArSpawnManager.Instance.prefabDatabase[i].GetComponent<ShopItem>().price;
             createdUI.transform.Find("Horizontal Layout/Delete").GetComponent<Button>().onClick.AddListener(() => DeleteItem(currentID));
             createdUI.transform.name = "Total Price: " + i;
 
             createdUiItems.Add(createdUI);
         }
 
-        price.text = "Total Price: " + totalPrice;
+        price.text = "Total Price: $" + totalPrice;
     }
 
     public void DeleteItem(int id)
