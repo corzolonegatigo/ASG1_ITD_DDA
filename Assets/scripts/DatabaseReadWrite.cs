@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 using Firebase.Database;
 using Firebase.Extensions;
 using NUnit.Framework.Constraints;
+using TreeEditor;
 using UnityEditor.MPE;
+using UnityEditor.ShaderGraph.Serialization;
 using UnityEngine;
 using UnityEngine.Experimental.AI;
 using UnityEngine.Rendering;
@@ -43,6 +47,56 @@ public class DatabaseReadWrite : MonoBehaviour
     public static DatabaseReadWrite Instance;
 
     public string[] zodiacs = {"Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"};
+    
+    public class UserDataFirebaseFriendly
+    {
+        public string username;
+        public string email;
+        public string birthday;
+        public string zodiac;
+        public List<int> ringItem1;
+        public List<int> ringItem2;
+
+        public UserDataFirebaseFriendly(string userIn, string emIn, string bdIn, string zodiacIn, List<int> ring1In, List<int> ring2In)
+        {
+            username = userIn;
+            email = emIn;
+            birthday = bdIn;
+            zodiac = zodiacIn;
+            ringItem1 = ring1In;
+            ringItem2 = ring2In;
+        }
+    };
+
+    public User ConvertUserFromFirebaseToUnity(UserDataFirebaseFriendly userIn)
+    {
+        User userLow = new User(userIn.username, userIn.email, DateTime.ParseExact(userIn.birthday, "yyyyMMdd", CultureInfo.InvariantCulture), userIn.zodiac);
+        for (int i = 0; i < userIn.ringItem1.Count; i++)
+        {
+            userLow.customRings[userIn.ringItem1[i]] = userIn.ringItem2[i];
+        }
+
+        return userLow;
+    }
+
+    public UserDataFirebaseFriendly ConvertUserToFirebaseFromUnity(User userIn)
+    {
+        List<int> ring1In = new List<int>();
+        List<int> ring2In = new List<int>();
+
+        foreach (var ring in userIn.customRings)
+        {
+            ring1In.Add(ring.Key);
+            ring2In.Add(ring.Value);
+        }
+
+        UserDataFirebaseFriendly user = new UserDataFirebaseFriendly(userIn.username, userIn.email, userIn.birthday.ToString("yyyyMMdd"), userIn.zodiac, ring1In, ring2In);
+        return user;
+    }
+    
+
+
+
 
     // take 1 inputs, user id, to use as key
     // used for both update and create, since points where you update db are fixed depending on user action
@@ -53,6 +107,8 @@ public class DatabaseReadWrite : MonoBehaviour
         
         // json conversion
         string userJSON = JsonUtility.ToJson(UserManager.Instance.user);
+        
+
         UnityEngine.Debug.Log(userJSON);
         Debug.Log(UserManager.Instance.user.customRings);
         Debug.Log("got my cheyv");
